@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Free DIY new car PDI (pre-delivery inspection) checklist with picture guides. No tools needed — just your phone. Progress is saved in your browser.">
+<title>New Car PDI Checklist — DIY Inspection Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pri:#4f46e5;--pri2:#7c3aed;
+  --bg:#f5f6fa;--sf:#ffffff;--sf2:#f1f3f8;--ink:#0f172a;--ink2:#334155;--mut:#667085;--line:#e6e8ef;
+  --ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;
+  --sh1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --sh2:0 -8px 40px rgba(16,24,40,.18);
+  --illus:#f8fafc;--ckb:#cbd5e1;
+}
+[data-theme="dark"]{
+  --bg:#0b0f1a;--sf:#131a2a;--sf2:#1c2438;--ink:#eef1f8;--ink2:#cbd5e1;--mut:#8b96ab;--line:#252e45;
+  --okbg:rgba(5,150,105,.15);--badbg:rgba(220,38,38,.15);
+  --sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 -8px 40px rgba(0,0,0,.6);--illus:#eef2f8;--ckb:#475569;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:calc(72px + env(safe-area-inset-bottom));transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer}
+.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tn{font-variant-numeric:tabular-nums}
+
+/* APP BAR */
+.appbar{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;color:#fff;box-shadow:0 4px 10px rgba(79,70,229,.35)}
+.logo .i{width:19px;height:19px}
+.abt{flex:1;min-width:0}
+.abt b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.abt span{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+.pctpill{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)}
+
+/* CHIPS */
+.chips{position:sticky;top:56px;z-index:25;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--sf);font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;box-shadow:var(--sh1)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip.full{background:var(--c);border-color:var(--c);color:#fff}
+.chip.full i{background:#fff}
+.chip.bad{border-color:var(--bad)}
+
+.wrap{max-width:640px;margin:0 auto;padding:8px 16px 24px}
+
+/* HERO */
+.hero{border-radius:20px;padding:20px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#a78bfa 0%,transparent 55%),linear-gradient(135deg,#4338ca,#6d28d9);box-shadow:0 12px 28px rgba(79,70,229,.32);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:28px solid rgba(255,255,255,.07);right:-60px;bottom:-80px}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.hero small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.hero .big{font-size:38px;font-weight:800;line-height:1.05;margin:6px 0 4px;letter-spacing:-.03em}
+.hero .sub{font-size:13.5px;opacity:.88}
+.ring{width:88px;height:88px;flex:none;position:relative}
+.ring>svg{transform:rotate(-90deg);display:block}
+.ring .ri{position:absolute;inset:0;display:grid;place-items:center}
+.ring .ri .i{width:30px;height:30px;stroke-width:2.2}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;position:relative;z-index:1}
+.hs{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px}
+.hs b{display:block;font-size:19px;font-weight:700;line-height:1.2}
+.hs span{font-size:11.5px;font-weight:500;opacity:.85}
+
+/* SEGMENTED */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf2);border:1px solid var(--line);border-radius:12px;padding:3px;margin:16px 0}
+.seg button{border:0;background:none;height:36px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);transition:.2s}
+.seg button.on{background:var(--sf);color:var(--ink);box-shadow:var(--sh1)}
+
+/* BANNER */
+.banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;box-shadow:var(--sh1)}
+.bi{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,#0284c7 14%,transparent);color:#0284c7;display:grid;place-items:center;flex:none}
+.banner .bt{flex:1;min-width:0}
+.banner b{display:block;font-size:14.5px;font-weight:700}
+.banner span{display:block;font-size:12.5px;color:var(--mut)}
+.banner>.i{color:var(--mut)}
+.warn{display:none;background:#fffbeb;color:#92400e;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;font-size:13px;margin-bottom:16px}
+
+/* SECTIONS */
+.sec{background:var(--sf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1);margin-bottom:16px;overflow:hidden;scroll-margin-top:110px}
+.sh{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:none;text-align:left}
+.tile{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);flex:none}
+.tile .i{width:22px;height:22px}
+.sh .tx{flex:1;min-width:0}
+.sh b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.meta{display:flex;align-items:center;gap:10px;margin-top:6px}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--sf2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:var(--c);transition:width .45s ease}
+.cnt{font-size:12px;font-weight:600;color:var(--mut);min-width:34px;text-align:right}
+.chev{color:var(--mut);transition:transform .2s}
+.sec.closed .chev{transform:rotate(-90deg)}
+.sec.closed .rows{display:none}
+
+.row{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+.row:active{background:var(--sf2)}
+.row.hide{display:none}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--ckb);background:none;display:grid;place-items:center;padding:0;transition:.2s}
+.ck svg{width:15px;height:15px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:.2s}
+.row.done .ck{background:var(--ok);border-color:var(--ok);animation:pop .3s}
+.row.done .ck svg{opacity:1;transform:none}
+@keyframes pop{50%{transform:scale(1.18)}}
+.th{width:64px;height:44px;border-radius:10px;background:var(--illus);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;padding:2px}
+.th svg{width:100%;height:100%;display:block}
+.rt b{display:block;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+.rt>span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.done .rt b{color:var(--mut)}
+.tg{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tg.fit{background:var(--sf2);color:var(--mut)}
+.tg.is{background:var(--badbg);color:var(--bad)}
+.row.issue{box-shadow:inset 3px 0 0 var(--bad)}
+.row .go{color:var(--mut);width:18px;height:18px}
+.empty{display:none;text-align:center;color:var(--mut);padding:40px 16px;font-size:14px}
+
+footer{max-width:640px;margin:0 auto;padding:0 20px 24px;color:var(--mut);font-size:12px;text-align:center;line-height:1.6}
+
+/* TAB BAR */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;height:52px;justify-content:center;font-size:11px;font-weight:600;color:var(--mut);position:relative;border-radius:12px}
+.tabs button.on{color:var(--pri)}
+.tabs .i{width:23px;height:23px}
+.bdg{position:absolute;top:4px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;display:none;place-items:center;padding:0 5px;border:2px solid var(--sf)}
+
+/* SHEETS */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(15,23,42,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0 auto;max-width:640px;max-height:88dvh;background:var(--sf);border-radius:22px 22px 0 0;box-shadow:var(--sh2);transform:translateY(103%);transition:transform .34s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet.full{height:100dvh;max-height:100dvh;border-radius:0}
+@media (min-width:700px){.sheet.full{height:94dvh;max-height:94dvh;border-radius:22px 22px 0 0}}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:8px auto 0;flex:none}
+.shd{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);flex:none}
+.shd b{flex:1;font-size:16px;font-weight:700;text-align:center}
+.shd .sp{width:40px}
+.ibtn{width:40px;height:40px;border-radius:12px;border:0;background:var(--sf2);display:grid;place-items:center;color:var(--ink);flex:none}
+.sbody{overflow:auto;padding:16px;flex:1;overscroll-behavior:contain}
+.sfoot{display:grid;grid-template-columns:48px 1fr 1.35fr 48px;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none}
+.btn{height:48px;border-radius:14px;border:0;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.32)}
+.btn.gry{background:var(--sf2);color:var(--ink)}
+.btn.gry:disabled{opacity:.4}
+.btn.dng{background:var(--badbg);color:var(--bad)}
+.btn.dng.on{background:var(--bad);color:#fff}
+.btn.okd{background:var(--ok);color:#fff}
+
+/* DETAIL */
+.crumb{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:5px 10px;border-radius:999px}
+.crumb .i{width:15px;height:15px}
+.dt{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:12px 0 4px}
+.dh{font-size:14px;color:var(--mut);margin:0 0 16px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 100%;scroll-snap-align:center;margin:0;background:var(--illus);border:1px solid var(--line);border-radius:16px;padding:10px}
+.car.multi figure{flex-basis:90%}
+.car svg{display:block;width:100%;height:auto}
+.car figure.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#e2e8f0}
+.car figcaption{font-size:11px;line-height:1.45;color:#64748b;margin-top:8px}
+.car figcaption b{color:#334155;font-size:12px}
+.car figcaption a{color:inherit}
+.phtag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:#0f172a;border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+.credits{font-size:12px;color:var(--mut);line-height:1.6;margin:8px 0 0;padding-left:18px}
+.credits a{color:inherit}
+.dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:.25s}
+.dots i.on{width:18px;background:var(--pri)}
+.swipe{text-align:center;font-size:11.5px;color:var(--mut);margin-top:4px}
+.card2{background:var(--sf2);border-radius:16px;padding:16px;margin-top:16px}
+.h6{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.h6 .i{width:16px;height:16px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:14.5px;line-height:1.5;color:var(--ink2);margin-bottom:12px}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.gb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.gb>div{border-radius:16px;padding:14px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.gb .g{background:var(--okbg)}.gb .b{background:var(--badbg)}
+.gb .lb{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:6px}
+.gb .lb .i{width:15px;height:15px;stroke-width:2.6}
+.gb .g .lb{color:var(--ok)}.gb .b .lb{color:var(--bad)}
+.note{display:block;width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);padding:12px;font:inherit;font-size:14px;resize:vertical}
+.note:focus{outline:2px solid var(--pri);outline-offset:1px}
+
+/* LIST SHEETS */
+.lrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.lrow:last-child{border-bottom:0}
+.lrow .th{flex:none}
+.lrow .rt{flex:1;min-width:0}
+.lrow .rt>span{white-space:normal}
+.gl{list-style:none;margin:0 0 8px;padding:0}
+.gl li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:10px 0;font-size:14px;color:var(--ink2);line-height:1.5}
+.gl .gi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.gl .gi .i{width:17px;height:17px}
+.gl b{color:var(--ink)}
+.set{display:flex;align-items:center;gap:14px;width:100%;padding:14px 2px;border:0;border-bottom:1px solid var(--line);background:none;font-size:15px;font-weight:600;text-align:left}
+.set:last-of-type{border-bottom:0}
+.set .gi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sf2)}
+.set span.v{margin-left:auto;font-size:13px;color:var(--mut);font-weight:500}
+.set.dng{color:var(--bad)}
+.set.dng .gi{background:var(--badbg)}
+.about{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:16px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:70;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;top:-14px;width:8px;height:13px;z-index:80;border-radius:2px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:360px){.gb{grid-template-columns:1fr}.row{grid-template-columns:28px 52px minmax(0,1fr) 16px;gap:10px}.th{width:52px;height:38px}}
+/* ---- refined controls ---- */
+:root{--prit:#4338ca}
+[data-theme="dark"]{--prit:#a5b4fc;--mut:#9aa5b8;--ckb:#55627a}
+.pctpill{color:var(--prit);background:color-mix(in srgb,var(--pri) 16%,transparent)}
+.chip{color:var(--ink);font-weight:600}
+.chip span{color:var(--mut);font-weight:600}
+.chip.full,.chip.full span{color:#fff}
+.seg{padding:4px;border-radius:14px}
+.seg button{color:var(--ink2);height:38px;border-radius:10px;font-size:13.5px}
+.seg button.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.35)}
+.ck{width:28px;height:28px;border-radius:9px;border:2px solid var(--ckb);background:var(--sf2);display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s,box-shadow .2s}
+.ck:active{transform:scale(.92)}
+.row.done .ck{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;box-shadow:0 3px 10px rgba(5,150,105,.4);animation:pop .3s}
+.ck svg{width:16px;height:16px}
+.tabs{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{height:56px;gap:4px;font-size:11.5px;font-weight:600;color:var(--mut)}
+.tabs button>span{display:grid;place-items:center;width:56px;height:30px;border-radius:15px;transition:background .2s,color .2s}
+.tabs button.on{color:var(--ink);font-weight:700}
+.tabs button.on>span{background:color-mix(in srgb,var(--pri) 20%,transparent);color:var(--prit)}
+.bdg{top:0;left:calc(50% + 8px)}
+.pn{display:none}
+.rt>.pn.has{display:block;white-space:normal;font-size:12.5px;line-height:1.4;color:var(--ink2);background:var(--sf2);border-radius:8px;padding:6px 9px;margin-top:6px}
+.phead{display:none}
+/* ---- v3 look: fonts, colours, section tabs, pass / issue ---- */
+:root{--pri:#2563eb;--pri2:#1d4ed8;--prit:#1d4ed8;--bg:#f4f6f9;--sf2:#f0f2f6;--ink:#0b1220;--ink2:#344054;--mut:#667085;--line:#e4e7ec;--ok:#12a150;--okbg:#e8f8ef;--bad:#e5484d;--badbg:#fdecec;--ckb:#c4cad4}
+[data-theme="dark"]{--pri:#3b82f6;--pri2:#2563eb;--prit:#8ab4ff;--bg:#0a0e17;--sf:#121826;--sf2:#1b2334;--ink:#f2f4f7;--ink2:#d0d5dd;--mut:#98a2b3;--line:#242d3f;--okbg:rgba(18,161,80,.16);--badbg:rgba(229,72,77,.16);--ckb:#55627a}
+body{letter-spacing:-.005em}
+.abt b{font-weight:800;letter-spacing:-.02em}
+.logo{box-shadow:0 4px 10px rgba(37,99,235,.35)}
+.hero{background:radial-gradient(110% 130% at 100% 0%,#2f6bff 0%,transparent 55%),linear-gradient(135deg,#0c1a3d,#16307a);box-shadow:0 12px 28px rgba(15,31,77,.35)}
+.hero .big{font-weight:800}
+#ringc{stroke:#4ade80}
+.hs.p b{color:#86efac}.hs.x b{color:#fda4a4}
+.btn.pri{box-shadow:0 6px 16px rgba(37,99,235,.32)}
+.sh b{font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.rt b{font-weight:700;letter-spacing:-.01em}
+.rt>span{color:var(--mut)}
+.dt{letter-spacing:-.025em}
+.seg button.on{background:var(--ink);color:var(--sf);box-shadow:none}
+/* section tabs */
+.chips{gap:2px;padding:0 10px;background:color-mix(in srgb,var(--sf) 92%,transparent);border-bottom:1px solid var(--line)}
+.chip{height:46px;padding:0 12px;border:0;border-radius:0;background:none;box-shadow:none;font-size:13.5px;font-weight:600;color:var(--mut);position:relative;gap:7px;transition:color .2s}
+.chip span{font-size:10.5px;font-weight:700;line-height:1;padding:4px 6px;border-radius:999px;background:var(--sf2);color:var(--mut)}
+.chip.act{color:var(--ink);font-weight:700}
+.chip.act::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--pri)}
+.chip.full{background:none;border:0;color:var(--mut)}
+.chip.full.act{color:var(--ink)}
+.chip.full span{background:var(--ok);color:#fff}
+.chip.bad span{background:var(--bad);color:#fff}
+.sec{scroll-margin-top:112px}
+/* pass / issue boxes */
+.ck .xk{display:none}
+.row.issue .ck{background:linear-gradient(135deg,#f0625f,#e5484d);border-color:transparent;box-shadow:0 3px 10px rgba(229,72,77,.4)}
+.row.issue .ck .tk{display:none}
+.row.issue .ck .xk{display:block;opacity:1;transform:none}
+.row.done .ck{background:linear-gradient(135deg,#1fbf6b,#12a150);box-shadow:0 3px 10px rgba(18,161,80,.4)}
+.btn.pass{background:linear-gradient(135deg,#1fbf6b,#12a150);color:#fff;box-shadow:0 6px 16px rgba(18,161,80,.3)}
+.btn.pass.on{box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 6px 16px rgba(18,161,80,.3)}
+.btn.dng{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--bad) 45%,transparent)}
+.card2.req{background:var(--badbg);box-shadow:inset 0 0 0 2px var(--bad)}
+.card2.req .h6{color:var(--bad)}
+.card2.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pst,.pissues{display:none}
+@media print{
+  :root,[data-theme="dark"]{--bg:#fff;--sf:#fff;--sf2:#f1f3f8;--ink:#0f172a;--ink2:#334155;--mut:#64748b;--line:#dfe3ea;--okbg:#ecfdf5;--badbg:#fef2f2;--ckb:#94a3b8;--prit:#4338ca;--sh1:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:12mm}
+  .appbar,.chips,.seg,.banner,.tabs,.scrim,.sheet,.toast,.warn,.row .go,.sh .chev,.cf{display:none!important}
+  body{padding:0;background:#fff;font-size:12.5px}
+  .wrap{max-width:none;padding:0}
+  .phead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:10px}
+  .phead b{font-size:18px}.phead span{font-size:12px;color:#475569}
+  .hero{box-shadow:none;border-radius:12px;padding:12px 16px;margin-bottom:10px}
+  .hero .big{font-size:24px}.ring{display:none}.hstats{margin-top:8px}
+  .sec{display:block!important;box-shadow:none;border-radius:10px;margin-bottom:10px;break-inside:auto}
+  .sec.closed .rows{display:block}
+  .sh{padding:8px 12px;break-after:avoid}
+  .row,.row.hide{display:grid;grid-template-columns:22px 48px minmax(0,1fr) 84px;padding:7px 12px;gap:10px;break-inside:avoid}
+  .ck{width:20px;height:20px;border-radius:6px;box-shadow:none!important;animation:none!important}
+  .th{width:48px;height:34px}
+  .rt b{font-size:12.5px}.rt>span{white-space:normal;font-size:11px}
+  .rt>.pn.has{font-size:11.5px;border:1px solid #cbd5e1;background:#f8fafc}
+  .row.issue{background:#fef2f2}
+  footer{font-size:10px;padding-top:6px}
+  html,body{overflow:visible!important;height:auto!important}
+  .pst{display:block;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-align:right;color:#98a2b3}
+  .row.done .pst{color:#12a150}.row.issue .pst{color:#e5484d}
+  .rt .tg.is{display:none!important}
+  .pissues{display:block;border:1.5px solid #e5484d;border-radius:10px;padding:8px 14px;margin-bottom:10px;break-inside:avoid}
+  .pissues h3{margin:0 0 4px;font-size:14px;color:#e5484d}
+  .pissues ol{margin:0;padding-left:18px;font-size:12px;line-height:1.5}
+  .pissues li{margin-bottom:4px}.pissues span{color:#667085}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="logo" id="logoIc"></div>
+  <div class="abt"><b>PDI Checklist</b><span>New car self-inspection</span></div>
+  <div class="pctpill tn" id="pctPill">0%</div>
+</header>
+
+<nav class="chips" id="chips" aria-label="Sections"></nav>
+
+<main class="wrap">
+  <div class="phead"><b>New Car PDI Report</b><span id="pdate"></span></div>
+  <div class="pissues" id="pIss"></div>
+  <section class="hero">
+    <div class="htop">
+      <div>
+        <small>Your progress</small>
+        <div class="big tn" id="hPct">0%</div>
+        <div class="sub tn" id="hSub">0 of 0 checks done</div>
+      </div>
+      <div class="ring">
+        <svg viewBox="0 0 88 88" width="88" height="88"><circle cx="44" cy="44" r="37" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle id="ringc" cx="44" cy="44" r="37" fill="none" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="232.5" style="transition:stroke-dashoffset .6s ease"/></svg>
+        <div class="ri" id="ringIc"></div>
+      </div>
+    </div>
+    <div class="hstats">
+      <div class="hs p"><b class="tn" id="sDone">0</b><span>Passed</span></div>
+      <div class="hs x"><b class="tn" id="sIss">0</b><span>Issues</span></div>
+      <div class="hs"><b class="tn" id="sLeft">0</b><span>Not checked</span></div>
+    </div>
+  </section>
+
+  <div class="seg" id="seg">
+    <button data-f="all" class="on">All</button>
+    <button data-f="todo">To do</button>
+    <button data-f="done">Passed</button>
+    <button data-f="issue">Issues</button>
+  </div>
+
+  <div class="warn" id="warn">This browser is not letting the page save your progress. Open it from a website link (not a downloaded file), or keep this page open.</div>
+
+  <button class="banner" id="guideBanner">
+    <div class="bi" id="bannerIc"></div>
+    <div class="bt"><b>Before you go — 2-minute guide</b><span>What to bring, how to use this checklist, when to say no</span></div>
+    <span id="bannerChev"></span>
+  </button>
+
+  <div id="secs"></div>
+  <div class="empty" id="empty">Nothing here for this filter.</div>
+</main>
+
+<footer>
+  A general guide for new car buyers. Features differ by car and variant — skip points marked "if fitted" when your car doesn't have them.
+  Not advice from any carmaker or dealer. Drawings are samples; real photos are from Wikimedia Commons under free licences (credits in More). Always match numbers with your own papers.
+</footer>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="list" class="on"><span id="t1"></span>Checklist</button>
+  <button data-tab="issues"><span id="t2"></span>Issues<i class="bdg tn" id="badge">0</i></button>
+  <button data-tab="guide"><span id="t3"></span>Guide</button>
+  <button data-tab="more"><span id="t4"></span>More</button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- DETAIL -->
+<div class="sheet full" id="dSheet" role="dialog" aria-modal="true">
+  <div class="shd"><button class="ibtn" data-close aria-label="Close" id="dClose"></button><b class="tn" id="dPos"></b><span class="sp"></span></div>
+  <div class="sbody" id="dBody"></div>
+  <div class="sfoot">
+    <button class="btn gry" id="dPrev" aria-label="Previous"></button>
+    <button class="btn dng" id="dIss"></button>
+    <button class="btn pri" id="dDone"></button>
+    <button class="btn gry" id="dNext" aria-label="Next"></button>
+  </div>
+</div>
+
+<!-- ISSUES -->
+<div class="sheet" id="iSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="shd"><span class="sp"></span><b>Issues to show the dealer</b><button class="ibtn" data-close aria-label="Close" id="iClose"></button></div>
+  <div class="sbody">
+    <div id="iList"></div>
+    <p id="iNone" style="color:var(--mut);font-size:14px;text-align:center;padding:16px 0;margin:0">No issues marked yet.<br>Open any point, tap <b>Issue</b> and write what is wrong.</p>
+    <div class="bgrid"><button class="btn pri" id="bCopy"></button><button class="btn gry" id="bShare"></button></div>
+  </div>
+</div>
+
+<!-- GUIDE -->
+<div class="sheet" id="gSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="shd"><span class="sp"></span><b>Before you go</b><button class="ibtn" data-close aria-label="Close" id="gClose"></button></div>
+  <div class="sbody" id="gBody"></div>
+</div>
+
+<!-- MORE -->
+<div class="sheet" id="mSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="shd"><span class="sp"></span><b>More</b><button class="ibtn" data-close aria-label="Close" id="mClose"></button></div>
+  <div class="sbody" id="mBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= ICONS (UI) ================= */
+const ICON={
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ chevR:'<path d="M9 6l6 6-6 6"/>',chevL:'<path d="M15 6l-6 6 6 6"/>',chevD:'<path d="M6 9l6 6 6-6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ alert:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
+ list:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12l3 3 5-6"/>',
+ book:'<path d="M5 4.5A1.5 1.5 0 016.5 3H19v15H6.5A1.5 1.5 0 005 19.5z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19v-3"/>',
+ dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ brush:'<path d="M18.5 3.5l2 2-9 9-3-3z"/><path d="M8.5 11.5c-2.5 0-4 1.5-4 4 0 1.5-.8 2.5-1.5 3 3 .8 7 .5 8.5-2.5"/>',
+ tyre:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 00-5.4 5.1L3.5 17.2l3.3 3.3 5.8-5.8a4 4 0 005.1-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/>',
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16.5 6.5l3 3M14 9l2 2"/>',
+ seat:'<path d="M7 3.5h3.5l1.5 10H18a1.5 1.5 0 011.5 1.5v2H8z"/><path d="M9 17v3.5M17 17v3.5"/>',
+ wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.3 10.5h6.8M13.9 10.5h6.8M12 14v7"/>',
+ gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5"/><path d="M12 8C10.5 4 6.5 4 7 6.5S12 8 12 8s3.5.5 5-1.5S13.5 4 12 8z"/>',
+ folder:'<path d="M3 6.5A1.5 1.5 0 014.5 5H9l2 2h8.5A1.5 1.5 0 0121 8.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5z"/>',
+ moon:'<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+ print:'<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>',
+ trash:'<path d="M4 7h16M9.5 7V4h5v3M6 7l1 13.5h10L18 7"/>',
+ copy:'<rect x="9" y="9" width="11.5" height="11.5" rx="2"/><path d="M5.5 15H5a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 015 3h9a1.5 1.5 0 011.5 1.5V5"/>',
+ share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4"/>',
+ expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ shrink:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+ car:'<path d="M5 16.5V12l2-5h10l2 5v4.5"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="16.5" cy="17.5" r="1.7"/>',
+ sunrise:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ camera:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8.2 5 2.2 5 5.4"/>',
+ hand:'<path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V12M14 11.5V6a1.5 1.5 0 013 0v8c0 4-2.5 7-6.5 7S5 18.5 4 16l-1.5-3.5a1.5 1.5 0 012.6-1.4L8 14"/>',
+ pen:'<path d="M15.5 4.5l4 4L8 20H4v-4z"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>'
+};
+const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* ================= ILLUSTRATIONS ================= */
+const S=(inner,h=170)=>`<svg viewBox="0 0 320 ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Roboto,sans-serif" role="img">${inner}</svg>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" fill="${o.f||'#334155'}" font-weight="${o.w||500}" text-anchor="${o.a||'middle'}"${o.m?' font-family="ui-monospace,Consolas,monospace"':''}>${s}</text>`;
+const OK='#059669',BAD='#dc2626',IN='#4338ca',PR='#4f46e5';
+const tag=(x,y,ok,s)=>`<rect x="${x-72}" y="${y-14}" width="144" height="21" rx="10.5" fill="${ok?'#d1fae5':'#fee2e2'}"/>`+T(x,y+1,(ok?'✓ ':'✗ ')+s,{s:11,f:ok?OK:BAD,w:700});
+const pin=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10" fill="#ef4444" stroke="#fff" stroke-width="2"/>`+T(x,y+4,n,{s:11,f:'#fff',w:800});
+const L=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="#e2e8f0"/>`;
+const AR=(x1,y1,x2,y2,c=PR,w=4)=>{const a=Math.atan2(y2-y1,x2-x1),h=11,p=t=>[(x2-h*Math.cos(a+t)).toFixed(1),(y2-h*Math.sin(a+t)).toFixed(1)];const[p1,p2]=[p(-.5),p(.5)];return `<line x1="${x1}" y1="${y1}" x2="${(x2-6*Math.cos(a)).toFixed(1)}" y2="${(y2-6*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${p1[0]} ${p1[1]}L${p2[0]} ${p2[1]}Z" fill="${c}"/>`;};
+const DOC=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="2"/>`+T(x+w/2,y+20,t,{s:10.5,w:800,f:'#1e293b'})+L(x+12,y+32,w-24)+L(x+12,y+44,w-40)+L(x+12,y+56,w-30);
+const CAR=(f='#e0e7ff')=>`<path d="M20 118 L28 92 Q34 84 52 82 L96 78 L128 52 Q134 46 146 46 L214 46 Q224 46 232 54 L258 78 L290 84 Q300 88 300 100 L300 118 Z" fill="${f}" stroke="${IN}" stroke-width="3" stroke-linejoin="round"/><path d="M134 56 L150 54 L150 78 L104 78 Z M160 54 L212 54 Q220 54 226 62 L240 78 L160 78 Z" fill="#bfdbfe" stroke="${IN}" stroke-width="2"/><circle cx="82" cy="120" r="20" fill="#1e293b"/><circle cx="82" cy="120" r="9" fill="#94a3b8"/><circle cx="244" cy="120" r="20" fill="#1e293b"/><circle cx="244" cy="120" r="9" fill="#94a3b8"/>`;
+const REAR=(x='')=>`<path d="M70 54 L95 18 L225 18 L250 54 Z" fill="#bfdbfe" stroke="${IN}" stroke-width="2"/><rect x="30" y="54" width="260" height="76" rx="18" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="40" y="62" width="62" height="22" rx="6" fill="#ef4444"/><rect x="218" y="62" width="62" height="22" rx="6" fill="#ef4444"/><rect x="122" y="92" width="76" height="24" rx="4" fill="#fff" stroke="#94a3b8"/>`+x;
+const SEAT=`<rect x="70" y="10" width="38" height="24" rx="9" fill="#64748b"/><rect x="64" y="34" width="48" height="92" rx="16" fill="#94a3b8" transform="rotate(-8 88 80)"/><rect x="84" y="108" width="130" height="30" rx="12" fill="#94a3b8"/>`;
+
+const IMG={
+vinPlaces:S(CAR()+pin(234,68,1)+pin(155,92,2)+pin(278,94,3)+T(58,163,'① Windshield corner',{s:10.5,w:600})+T(160,163,'② Door pillar',{s:10.5,w:600})+T(266,163,'③ Engine bay',{s:10.5,w:600})),
+vinPlate:S(`<rect x="10" y="18" width="300" height="72" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`+T(160,40,'VEHICLE IDENTIFICATION NUMBER',{s:10,f:'#64748b',w:700})+`<text x="160" y="74" font-size="21" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-weight="700" fill="#0f172a" letter-spacing="1">MA1ABC7X0<tspan fill="#dc2626">T</tspan>0123456</text>`+T(160,112,'17 characters · 10th letter: T = 2026, V = 2027',{s:11,w:600})+T(160,134,'10th letter = model YEAR only — no month',{s:11.5,f:BAD,w:800})+T(160,156,'For the month → door label or Form 22',{s:11.5,f:OK,w:700})),
+sticker:S(`<rect x="70" y="8" width="180" height="154" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="2"/>`+T(160,28,'MANUFACTURER LABEL',{s:10,w:800,f:'#475569'})+L(85,38,150)+L(85,50,110)+`<rect x="82" y="62" width="156" height="30" rx="6" fill="#fef08a" stroke="#eab308" stroke-width="2"/>`+T(160,83,'MFD: 01 / 2027',{s:15,w:800,f:'#0f172a',m:1})+L(85,102,140)+L(85,114,90)+T(160,138,'TYRE: 33 PSI F · 33 PSI R',{s:9.5,f:'#64748b'})+L(85,148,120)),
+form22:S(DOC(60,10,200,150,'FORM 22 (sample)')+`<rect x="74" y="80" width="172" height="28" rx="6" fill="#fef08a" stroke="#eab308" stroke-width="2"/>`+T(160,99,'Month/Year of mfg: 01/2027',{s:11.5,w:800,f:'#0f172a'})+L(74,118,150)+L(74,130,110)),
+engineNo:S(`<rect x="20" y="30" width="280" height="84" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>`+T(160,52,'stamped on the engine block',{s:10,f:'#475569',w:600})+T(160,90,'XX1A-AB123456',{s:22,w:800,m:1,f:'#334155'})+T(160,145,'Ask staff to point it out · match with the invoice',{s:11,w:600})),
+odo:S(`<rect x="20" y="16" width="280" height="110" rx="55" fill="#0f172a"/><circle cx="85" cy="71" r="36" fill="none" stroke="#334155" stroke-width="5"/><circle cx="235" cy="71" r="36" fill="none" stroke="#334155" stroke-width="5"/><rect x="108" y="52" width="104" height="38" rx="6" fill="#022c22" stroke="#10b981"/>`+T(160,69,'ODO',{s:9,f:'#6ee7b7',w:700})+T(160,85,'000023 km',{s:14,w:700,f:'#34d399',m:1})+T(160,152,'Below ~50 km is normal (transport + PDI)',{s:12,w:700,f:OK})),
+badge:S(`<rect x="40" y="16" width="240" height="104" rx="20" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="60" y="30" width="200" height="34" rx="8" fill="#bfdbfe" stroke="${IN}" stroke-width="2"/><ellipse cx="160" cy="80" rx="20" ry="10" fill="#cbd5e1" stroke="#64748b"/><rect x="190" y="92" width="72" height="18" rx="4" fill="#fff" stroke="#64748b"/>`+T(226,105,'VARIANT',{s:10,w:800})+`<rect x="58" y="92" width="72" height="18" rx="4" fill="#fff" stroke="#64748b"/>`+T(94,105,'MODEL',{s:10,w:800})+T(160,150,'Badge, colour and features = what you booked',{s:12,w:600})),
+lowAngle:S(`<rect x="15" y="18" width="135" height="80" rx="10" fill="#1e3a8a"/><line x1="25" y1="42" x2="140" y2="42" stroke="#fff" stroke-width="3" opacity=".85"/><line x1="25" y1="70" x2="140" y2="70" stroke="#fff" stroke-width="3" opacity=".85"/><rect x="170" y="18" width="135" height="80" rx="10" fill="#1e3a8a"/><path d="M180 42 q14 -9 28 0 t28 0 t28 0 t28 0 M180 70 q14 8 28 0 t28 0 t28 0 t28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/>`+tag(82,122,1,'Straight reflection')+tag(237,122,0,'Wavy = repainted')+T(160,155,'Bend down · look along the panel at a light or the sky',{s:11,w:600})),
+shade:S(`<rect x="15" y="20" width="66" height="80" rx="8" fill="#2563eb"/><rect x="84" y="20" width="66" height="80" rx="8" fill="#2563eb"/><rect x="170" y="20" width="66" height="80" rx="8" fill="#2563eb"/><rect x="239" y="20" width="66" height="80" rx="8" fill="#4f86f7"/>`+T(48,64,'door',{s:10,f:'#fff'})+T(117,64,'fender',{s:10,f:'#fff'})+T(203,64,'door',{s:10,f:'#fff'})+T(272,64,'fender',{s:10,f:'#fff'})+tag(82,124,1,'Same shade')+tag(237,124,0,'Different = repainted')+T(160,156,'Stand 2–3 steps back and compare touching panels',{s:11,w:600})),
+overspray:S(`<rect x="15" y="54" width="135" height="50" rx="6" fill="#dc2626"/><rect x="15" y="34" width="135" height="18" rx="9" fill="#111827"/><rect x="170" y="54" width="135" height="50" rx="6" fill="#dc2626"/><rect x="170" y="34" width="135" height="18" rx="9" fill="#111827"/><g fill="#ef4444"><circle cx="190" cy="40" r="2.5"/><circle cx="205" cy="45" r="2"/><circle cx="222" cy="39" r="3"/><circle cx="240" cy="46" r="2"/><circle cx="258" cy="41" r="2.5"/><circle cx="275" cy="44" r="2"/><circle cx="290" cy="40" r="2.5"/></g>`+T(82,28,'rubber seal',{s:10,f:'#64748b'})+T(237,28,'paint dots on rubber',{s:10,f:'#64748b'})+tag(82,130,1,'Clean black rubber')+tag(237,130,0,'Overspray = repaint')),
+gap:S(`<rect x="20" y="18" width="62" height="92" rx="6" fill="#94a3b8"/><rect x="88" y="18" width="62" height="92" rx="6" fill="#94a3b8"/><rect x="175" y="18" width="62" height="92" rx="6" fill="#94a3b8"/><path d="M247 18 L305 18 L305 110 L241 110 Z" fill="#94a3b8"/><line x1="85" y1="22" x2="85" y2="106" stroke="${OK}" stroke-width="2" stroke-dasharray="4 3"/>`+tag(85,134,1,'Even gap')+tag(240,134,0,'Narrow top, wide bottom')+T(160,160,'Run a finger along the gap · compare left vs right',{s:11,w:600})),
+carSpots:S(CAR()+`<g fill="#ef4444"><circle cx="24" cy="108" r="6"/><circle cx="296" cy="108" r="6"/><circle cx="180" cy="46" r="6"/><circle cx="278" cy="84" r="6"/><circle cx="155" cy="104" r="6"/><circle cx="236" cy="68" r="6"/></g>`+T(160,160,'Check: bumper corners · door edges · roof · bonnet edge · mirrors',{s:10.5,w:600})),
+wipe:S(`<rect x="20" y="16" width="280" height="100" rx="12" fill="#9ca3af"/><g fill="#d1d5db" opacity=".7"><circle cx="40" cy="30" r="2"/><circle cx="70" cy="90" r="2"/><circle cx="95" cy="50" r="1.5"/><circle cx="250" cy="40" r="2"/><circle cx="270" cy="95" r="1.5"/><circle cx="220" cy="70" r="2"/></g><rect x="120" y="16" width="80" height="100" fill="#1e3a8a"/><g fill="none" stroke="#93c5fd" opacity=".55"><circle cx="160" cy="66" r="14"/><circle cx="160" cy="66" r="26"/><circle cx="160" cy="66" r="38"/></g>`+T(160,144,'Wipe a small spot with tissue · look in sunlight',{s:12,w:600})+T(160,162,'Light swirls are polish marks · deep circles = rough work',{s:10,f:'#64748b'})),
+glass:S(`<path d="M10 160 L10 20 Q10 10 20 10 L310 10 L310 160 Z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/><rect x="196" y="100" width="104" height="50" rx="5" fill="none" stroke="#334155" stroke-width="1.5"/>`+T(248,120,'BRAND',{s:14,w:800})+T(248,140,'••• 26',{s:11,m:1})+T(98,58,'Same logo on every',{s:12,w:700,f:OK})+T(98,75,'glass = original ✓',{s:12,w:700,f:OK})+T(98,104,'One different logo',{s:12,w:700,f:BAD})+T(98,121,'= glass replaced ✗',{s:12,w:700,f:BAD})),
+rust:S(`<rect x="20" y="20" width="280" height="70" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><rect x="20" y="82" width="280" height="12" fill="#64748b"/><g fill="#c2410c"><circle cx="200" cy="88" r="4"/><circle cx="214" cy="87" r="3"/><circle cx="226" cy="89" r="2.5"/></g><path d="M60 140 L120 96 L150 96 L90 150 Z" fill="#fde047" opacity=".5"/><rect x="40" y="138" width="40" height="16" rx="4" fill="#334155" transform="rotate(-30 60 146)"/>`+T(160,52,'inside bottom edge of the door',{s:11,f:'#334155',w:600})+tag(240,128,0,'Brown spots = rust')),
+tyre:S(`<circle cx="160" cy="78" r="70" fill="#1f2937"/><circle cx="160" cy="78" r="40" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/><circle cx="160" cy="78" r="8" fill="#64748b"/><g stroke="#94a3b8" stroke-width="5"><line x1="160" y1="46" x2="160" y2="66"/><line x1="160" y1="90" x2="160" y2="110"/><line x1="128" y1="78" x2="148" y2="78"/><line x1="172" y1="78" x2="192" y2="78"/></g>`+T(160,28,'BRAND',{s:11,f:'#e5e7eb',w:800})+T(160,138,'195/65 R15',{s:10,f:'#e5e7eb',w:700,m:1})+T(160,165,'Same brand and size on all 4 tyres + spare',{s:12,w:600})),
+dot:S(`<rect x="8" y="24" width="304" height="70" rx="14" fill="#1f2937"/>`+T(208,66,'DOT U2LL LMLR',{s:18,w:700,f:'#e5e7eb',m:1,a:'end'})+T(255,66,'0127',{s:18,w:700,f:'#fde047',m:1})+`<ellipse cx="255" cy="60" rx="32" ry="20" fill="none" stroke="#facc15" stroke-width="3"/>`+T(160,122,'0127 → week 01 of 2027',{s:15,w:800,f:'#ca8a04'})+T(160,146,'Good: made within ~6 months of delivery',{s:11,w:600,f:OK})+T(160,164,'The code may be on the inner side — check both sides',{s:10,f:'#64748b'})),
+bulge:S(`<rect x="30" y="20" width="100" height="90" rx="22" fill="#1f2937"/><path d="M190 20 L270 20 Q292 20 292 42 L292 50 Q312 62 292 74 L292 88 Q292 110 270 110 L190 110 Q168 110 168 88 L168 42 Q168 20 190 20 Z" fill="#1f2937"/><path d="M205 45 l8 6 l-5 4 l9 7" stroke="#f87171" stroke-width="2" fill="none"/>`+tag(80,136,1,'Smooth sidewall')+tag(240,136,0,'Bulge / cut / crack')),
+wheel:S(`<circle cx="160" cy="76" r="66" fill="#1f2937"/><circle cx="160" cy="76" r="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/><g fill="#64748b"><circle cx="160" cy="58" r="4"/><circle cx="177" cy="70" r="4"/><circle cx="170" cy="90" r="4"/><circle cx="150" cy="90" r="4"/><circle cx="143" cy="70" r="4"/></g><circle cx="160" cy="76" r="8" fill="#94a3b8"/>`+T(160,162,'Rim / cover not scratched · all nuts present',{s:12,w:600})),
+tools:S(`<path d="M30 110 L70 70 L110 110 M38 110 L102 110 M70 70 L70 50" stroke="#475569" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="140" y="56" width="70" height="12" rx="6" fill="#64748b" transform="rotate(-30 175 62)"/><circle cx="208" cy="44" r="10" fill="none" stroke="#64748b" stroke-width="6"/><path d="M250 50 L250 100 Q250 118 268 118 Q286 118 286 100" stroke="#475569" stroke-width="7" fill="none" stroke-linecap="round"/>`+T(70,138,'Jack',{s:12,w:700})+T(180,138,'Wheel spanner',{s:12,w:700})+T(268,138,'Tow hook',{s:12,w:700})+T(160,162,'Usually under the boot floor',{s:11,f:'#64748b'})),
+engine:S(`<rect x="15" y="30" width="135" height="80" rx="10" fill="#94a3b8"/><rect x="30" y="20" width="105" height="22" rx="6" fill="#475569"/><rect x="170" y="30" width="135" height="80" rx="10" fill="#94a3b8"/><rect x="185" y="20" width="105" height="22" rx="6" fill="#475569"/><path d="M215 70 q20 -18 40 0 q10 20 -20 26 q-30 -4 -20 -26Z" fill="#1c1917" opacity=".85"/><ellipse cx="232" cy="74" rx="8" ry="3" fill="#fff" opacity=".5"/>`+tag(82,136,1,'Dry (dust is fine)')+tag(237,136,0,'Wet, oily = leak')),
+dipstick:S(`<circle cx="30" cy="60" r="14" fill="none" stroke="#f59e0b" stroke-width="6"/><rect x="42" y="56" width="262" height="8" rx="4" fill="#94a3b8"/><rect x="250" y="55" width="54" height="10" rx="4" fill="#d97706" opacity=".85"/><line x1="232" y1="44" x2="232" y2="76" stroke="#334155" stroke-width="2"/><line x1="286" y1="44" x2="286" y2="76" stroke="#334155" stroke-width="2"/>`+T(232,38,'MIN',{s:11,w:800})+T(286,38,'MAX',{s:11,w:800})+T(160,100,'Oil line between MIN and MAX',{s:13,w:700,f:OK})+`<rect x="70" y="118" width="26" height="18" rx="4" fill="#d97706"/><rect x="200" y="118" width="26" height="18" rx="4" fill="#1c1917"/>`+T(140,131,'golden ✓',{s:11,w:700,f:OK})+T(258,131,'black ✗',{s:11,w:700,f:BAD})+T(160,160,'Car on flat ground · engine off · wipe and check again',{s:10.5,f:'#64748b'})),
+reservoir:S(`<rect x="40" y="20" width="90" height="110" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="42" y="62" width="86" height="66" rx="12" fill="#f472b6" opacity=".55"/><rect x="190" y="20" width="90" height="110" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="192" y="58" width="86" height="70" rx="12" fill="#fbbf24" opacity=".6"/><g stroke="#334155" stroke-width="2"><line x1="40" y1="45" x2="130" y2="45"/><line x1="40" y1="95" x2="130" y2="95"/><line x1="190" y1="45" x2="280" y2="45"/><line x1="190" y1="95" x2="280" y2="95"/></g>`+T(160,49,'MAX',{s:10,w:800})+T(160,99,'MIN',{s:10,w:800})+T(85,150,'Coolant',{s:12,w:700})+T(235,150,'Brake fluid',{s:12,w:700})+T(160,167,'Level between the two lines ✓',{s:11,w:700,f:OK})),
+battery:S(`<rect x="60" y="40" width="200" height="100" rx="10" fill="#334155"/><rect x="85" y="26" width="26" height="16" rx="3" fill="#ef4444"/><rect x="209" y="26" width="26" height="16" rx="3" fill="#0f172a"/>`+T(98,38,'+',{s:14,f:'#fff',w:800})+T(222,38,'−',{s:14,f:'#fff',w:800})+`<rect x="100" y="70" width="120" height="40" rx="6" fill="#fef08a" stroke="#eab308" stroke-width="2"/>`+T(160,96,'MFG 11/26',{s:16,w:800,m:1,f:'#0f172a'})+T(160,162,'Date or code on top/side · ask staff if it is a code',{s:11,w:600})),
+wires:S(`<rect x="20" y="50" width="50" height="30" rx="6" fill="#475569"/><rect x="70" y="54" width="50" height="22" rx="5" fill="#94a3b8"/><line x1="0" y1="65" x2="20" y2="65" stroke="#ef4444" stroke-width="4"/><line x1="120" y1="65" x2="150" y2="65" stroke="#ef4444" stroke-width="4"/><path d="M170 65 L210 65 M260 65 L310 65" stroke="#ef4444" stroke-width="4"/><rect x="208" y="54" width="54" height="22" rx="4" fill="#111827"/><g stroke="#374151" stroke-width="2"><line x1="216" y1="54" x2="222" y2="76"/><line x1="230" y1="54" x2="236" y2="76"/><line x1="244" y1="54" x2="250" y2="76"/></g>`+tag(80,120,1,'Factory plug')+tag(240,120,0,'Tape joint / cut wire')),
+drip:S(T(160,22,'Check the floor where the car was parked',{s:12,w:700})+CAR()+`<ellipse cx="262" cy="152" rx="36" ry="7" fill="#78350f" opacity=".6"/>`+T(190,166,'oil or coloured fluid ✗',{s:10,f:BAD,w:700})),
+frontLights:S(`<path d="M70 52 L100 16 L220 16 L250 52 Z" fill="#bfdbfe" stroke="${IN}" stroke-width="2"/><rect x="30" y="52" width="260" height="78" rx="20" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="46" y="60" width="228" height="5" rx="2" fill="#38bdf8"/><rect x="46" y="72" width="58" height="22" rx="6" fill="#fde68a" stroke="#ca8a04"/><rect x="216" y="72" width="58" height="22" rx="6" fill="#fde68a" stroke="#ca8a04"/><rect x="46" y="98" width="16" height="8" rx="2" fill="#f59e0b"/><rect x="258" y="98" width="16" height="8" rx="2" fill="#f59e0b"/><circle cx="66" cy="118" r="6" fill="#fef9c3" stroke="#ca8a04"/><circle cx="254" cy="118" r="6" fill="#fef9c3" stroke="#ca8a04"/><rect x="120" y="96" width="80" height="24" rx="4" fill="#fff" stroke="#94a3b8"/>`+T(160,152,'DRL strip · Low/High beam · Indicator · Fog (if fitted)',{s:10.5,w:600})),
+rearLights:S(REAR(`<rect x="140" y="22" width="40" height="5" rx="2" fill="#ef4444"/><rect x="40" y="88" width="20" height="9" rx="2" fill="#f59e0b"/><rect x="260" y="88" width="20" height="9" rx="2" fill="#f59e0b"/><rect x="66" y="88" width="16" height="9" rx="2" fill="#fff" stroke="#94a3b8"/><rect x="150" y="88" width="20" height="4" rx="2" fill="#fde047"/>`)+T(160,152,'Brake (incl. top centre) · Indicator · Reverse · Plate light',{s:10.5,w:600})),
+reflection:S(`<rect x="250" y="10" width="60" height="140" fill="#e2e8f0" stroke="#94a3b8"/><ellipse cx="275" cy="70" rx="18" ry="10" fill="#ef4444" opacity=".35"/><ellipse cx="275" cy="110" rx="18" ry="10" fill="#ef4444" opacity=".35"/><rect x="30" y="40" width="160" height="90" rx="16" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="180" y="58" width="12" height="22" rx="3" fill="#ef4444"/><rect x="180" y="98" width="12" height="22" rx="3" fill="#ef4444"/><path d="M200 70 L240 70 M200 110 L240 110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 4"/>`+T(140,160,'Alone? Reverse near a wall or glass and watch the red glow',{s:10.5,w:600})),
+hazard:S(`<rect x="110" y="26" width="100" height="84" rx="20" fill="#0f172a"/><path d="M160 46 L190 98 L130 98 Z" fill="none" stroke="#ef4444" stroke-width="6" stroke-linejoin="round"/><path d="M92 48 q-18 20 0 40 M72 38 q-28 30 0 60 M228 48 q18 20 0 40 M248 38 q28 30 0 60" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>`+T(160,145,'All indicators blink together',{s:12.5,w:700,f:OK})),
+reverseLight:S(REAR(`<rect x="66" y="88" width="20" height="10" rx="2" fill="#fff" stroke="#94a3b8"/><path d="M66 98 L32 165 L120 165 L86 98Z" fill="#fef9c3" opacity=".9"/>`)+T(225,156,'Reverse → white light ON',{s:11.5,w:700,f:OK})),
+plateLight:S(`<rect x="140" y="20" width="40" height="8" rx="3" fill="#fde047"/><path d="M140 28 L70 104 L250 104 L180 28Z" fill="#fde047" opacity=".25"/><rect x="60" y="46" width="200" height="58" rx="8" fill="#fff" stroke="#334155" stroke-width="3"/>`+T(160,84,'XX 00 AB 0000',{s:20,w:800,m:1,f:'#0f172a'})+T(160,140,'Parking lights ON → plate is lit',{s:12.5,w:700,f:OK})),
+cabinLight:S(`<rect x="70" y="24" width="180" height="50" rx="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><circle cx="115" cy="49" r="12" fill="#fef08a" stroke="#ca8a04"/><circle cx="205" cy="49" r="12" fill="#fef08a" stroke="#ca8a04"/><path d="M103 61 L78 128 L152 128 L127 61Z M193 61 L168 128 L242 128 L217 61Z" fill="#fde047" opacity=".3"/>`+T(160,154,'Map lights · cabin light · boot light',{s:12,w:600})),
+moisture:S(`<path d="M20 40 Q20 20 45 20 L140 20 Q150 20 150 40 L150 90 Q150 110 130 110 L40 110 Q20 110 20 90 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><path d="M170 40 Q170 20 195 20 L290 20 Q300 20 300 40 L300 90 Q300 110 280 110 L190 110 Q170 110 170 90 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><g fill="#60a5fa" opacity=".8"><circle cx="190" cy="40" r="3"/><circle cx="205" cy="34" r="2"/><circle cx="220" cy="44" r="3"/><circle cx="240" cy="36" r="2"/><circle cx="262" cy="42" r="3"/><circle cx="280" cy="35" r="2"/><circle cx="200" cy="52" r="2"/><circle cx="250" cy="50" r="2"/></g>`+tag(85,138,1,'Clear and dry')+tag(235,138,0,'Drops / fog inside')),
+pushStart:S(`<circle cx="110" cy="76" r="54" fill="#0f172a"/><circle cx="110" cy="76" r="44" fill="none" stroke="#38bdf8" stroke-width="3"/>`+T(110,70,'ENGINE',{s:12,f:'#fff',w:800})+T(110,86,'START STOP',{s:10,f:'#fff',w:700})+`<rect x="200" y="40" width="60" height="80" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><path d="M215 60 L245 60 M215 75 L245 75 M215 90 L245 90" stroke="#64748b" stroke-width="3"/>`+T(230,138,'clutch / brake',{s:11,w:700})+T(160,162,'Touch the bonnet first — it should be cool',{s:11.5,w:700,f:'#0369a1'})),
+cluster:S(`<rect x="10" y="14" width="300" height="104" rx="50" fill="#0f172a"/>`+[['CHECK ENG','#f59e0b',62,46],['ABS','#f59e0b',160,46],['AIRBAG','#ef4444',258,46],['BATTERY','#ef4444',100,86],['TPMS','#f59e0b',220,86]].map(([t,c,x,y])=>`<rect x="${x-42}" y="${y-14}" width="84" height="22" rx="6" fill="${c}" opacity=".9"/>`+T(x,y+2,t,{s:10,f:'#0f172a',w:800})).join('')+T(160,145,'Lights glow at key-on, then ALL go OFF after start',{s:11.5,w:700,f:OK})+T(160,163,'Any light that stays on = do not accept',{s:11,w:700,f:BAD})),
+rpm:S(`<path d="M80 120 A80 80 0 0 1 240 120" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round"/><path d="M215 63 A80 80 0 0 1 240 120" fill="none" stroke="#ef4444" stroke-width="14"/><line x1="160" y1="120" x2="94" y2="98" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="120" r="9" fill="#0f172a"/>`+T(70,140,'0',{s:12,w:700})+T(160,32,'4',{s:12,w:700})+T(250,140,'8',{s:12,w:700})+T(160,152,'Needle steady at idle — not going up and down',{s:12,w:700,f:OK})+T(160,168,'No knocking, ticking or rattling sound',{s:11,f:'#64748b'})),
+smoke:S([['#e2e8f0','White, thin,','goes away ✓',OK,55],['#60a5fa','Blue','= oil ✗',BAD,160],['#1f2937','Black','= fuel ✗',BAD,265]].map(([c,a,b,tc,x])=>`<circle cx="${x-8}" cy="58" r="16" fill="${c}" opacity=".8"/><circle cx="${x+10}" cy="44" r="20" fill="${c}" opacity=".7"/><circle cx="${x}" cy="28" r="12" fill="${c}" opacity=".6"/><rect x="${x-14}" y="74" width="28" height="44" rx="6" fill="#64748b"/>`+T(x,142,a,{s:12,w:700,f:tc})+T(x,158,b,{s:11,w:700,f:tc})).join('')),
+tpms:S(`<rect x="70" y="10" width="180" height="130" rx="14" fill="#0f172a"/><rect x="138" y="36" width="44" height="80" rx="14" fill="none" stroke="#38bdf8" stroke-width="3"/>`+T(108,56,'33',{s:16,f:'#34d399',w:800})+T(212,56,'33',{s:16,f:'#34d399',w:800})+T(108,110,'33',{s:16,f:'#34d399',w:800})+T(212,110,'33',{s:16,f:'#34d399',w:800})+T(160,132,'psi',{s:10,f:'#94a3b8'})+T(160,162,'All 4 values shown and close to each other',{s:12,w:700,f:OK})),
+seat:S(SEAT+`<circle cx="245" cy="62" r="28" fill="#fff" stroke="${IN}" stroke-width="5"/><line x1="265" y1="82" x2="292" y2="110" stroke="${IN}" stroke-width="8" stroke-linecap="round"/><path d="M228 62 h34" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3"/>`+T(160,162,'Stains · cuts · loose stitching (lift plastic covers)',{s:11,w:600})),
+seatAdjust:S(SEAT+AR(110,152,205,152)+AR(205,152,110,152)+AR(245,128,245,84)+AR(245,84,245,128)+`<path d="M58 44 q-20 30 0 60" stroke="${PR}" stroke-width="4" fill="none" stroke-linecap="round"/>`+T(282,110,'height',{s:11,w:700,f:PR})+T(158,168,'forward / back',{s:11,w:700,f:PR})+T(40,32,'recline',{s:11,w:700,f:PR})),
+belt:S(`<path d="M80 150 L80 60 Q80 20 120 20 L150 20 Q170 20 170 40 L170 150 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><line x1="160" y1="26" x2="96" y2="140" stroke="#334155" stroke-width="12" stroke-linecap="round"/>`+AR(200,72,274,72,BAD,5)+T(240,52,'Pull FAST',{s:14,w:800,f:BAD})+T(240,102,'It must LOCK',{s:14,w:800,f:OK})+T(240,122,'(slow pull = free)',{s:11,f:'#64748b'})),
+headliner:S(`<path d="M20 20 L300 20 L270 120 L50 120Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><rect x="110" y="40" width="100" height="50" rx="8" fill="#93c5fd" stroke="#64748b"/><ellipse cx="238" cy="42" rx="20" ry="9" fill="#c8a978" opacity=".85"/><ellipse cx="70" cy="100" rx="12" ry="6" fill="#c8a978" opacity=".7"/>`+tag(160,146,0,'Stains / water marks')+T(160,166,'Check edges, pillars and around the sunroof',{s:10.5,f:'#64748b'})),
+sunroof:S(`<rect x="60" y="10" width="200" height="140" rx="40" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="105" y="40" width="110" height="70" rx="10" fill="#93c5fd" stroke="${OK}" stroke-width="3" stroke-dasharray="6 4"/><g fill="#334155"><circle cx="110" cy="45" r="3"/><circle cx="210" cy="45" r="3"/><circle cx="110" cy="105" r="3"/><circle cx="210" cy="105" r="3"/></g>`+T(160,80,'open · close · tilt',{s:11,w:700,f:'#1e3a8a'})+T(160,166,'Green line = rubber seal: clean, not torn · no water marks',{s:10,w:600})),
+window:S(`<path d="M60 70 L105 20 L230 20 L230 70Z" fill="#bfdbfe" stroke="${IN}" stroke-width="3"/><rect x="40" y="70" width="210" height="70" rx="10" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="150" y="92" width="60" height="30" rx="6" fill="#334155"/>`+T(180,112,'AUTO',{s:10,f:'#fff',w:800})+AR(282,84,282,26)+AR(282,96,282,154)+T(130,162,'Up · down · one-touch · no noise',{s:11.5,w:600})),
+keys:S(`<rect x="50" y="30" width="80" height="100" rx="26" fill="#1f2937"/><rect x="190" y="30" width="80" height="100" rx="26" fill="#1f2937"/><g fill="#94a3b8"><circle cx="90" cy="60" r="9"/><circle cx="90" cy="86" r="9"/><circle cx="230" cy="60" r="9"/><circle cx="230" cy="86" r="9"/></g>`+T(90,118,'KEY 1',{s:11,f:'#fff',w:800})+T(230,118,'KEY 2',{s:11,f:'#fff',w:800})+T(160,158,'Test EACH key: lock · unlock · start',{s:12,w:700})),
+ac:S(`<rect x="30" y="40" width="120" height="70" rx="12" fill="#334155"/><g stroke="#64748b" stroke-width="4"><line x1="40" y1="58" x2="140" y2="58"/><line x1="40" y1="75" x2="140" y2="75"/><line x1="40" y1="92" x2="140" y2="92"/></g><path d="M160 60 q15 -10 30 0 t30 0 M160 78 q15 -10 30 0 t30 0 M160 96 q15 -10 30 0 t30 0" stroke="#38bdf8" stroke-width="3" fill="none"/><rect x="262" y="30" width="16" height="80" rx="8" fill="#e2e8f0" stroke="#64748b"/><rect x="265" y="80" width="10" height="28" rx="5" fill="#38bdf8"/><circle cx="270" cy="118" r="12" fill="#38bdf8"/>`+T(160,154,'Cold air in 2–3 minutes at every fan speed',{s:12,w:700,f:OK})),
+rearVents:S(`<rect x="110" y="16" width="100" height="120" rx="14" fill="#334155"/><rect x="124" y="32" width="72" height="40" rx="6" fill="#1e293b"/><g stroke="#64748b" stroke-width="3"><line x1="130" y1="44" x2="190" y2="44"/><line x1="130" y1="54" x2="190" y2="54"/><line x1="130" y1="64" x2="190" y2="64"/></g><path d="M100 46 q-15 -10 -30 0 t-30 0 M100 62 q-15 -10 -30 0 t-30 0 M220 46 q15 -10 30 0 t30 0 M220 62 q15 -10 30 0 t30 0" stroke="#38bdf8" stroke-width="3" fill="none"/>`+T(160,100,'REAR',{s:10,f:'#94a3b8',w:700})+T(160,160,'Hand at rear vents — air should flow',{s:11.5,w:600})),
+screen:S(`<rect x="30" y="14" width="260" height="120" rx="14" fill="#0f172a"/><rect x="40" y="24" width="240" height="100" rx="8" fill="#1e3a8a"/><g fill="none" stroke="#fde047" stroke-width="3"><circle cx="58" cy="42" r="10"/><circle cx="262" cy="42" r="10"/><circle cx="58" cy="106" r="10"/><circle cx="262" cy="106" r="10"/><circle cx="160" cy="74" r="10"/></g>`+T(160,158,'Touch all 4 corners + centre · no dead spot, no lines',{s:11,w:600})),
+phoneConnect:S(`<rect x="20" y="22" width="176" height="104" rx="12" fill="#0f172a"/>`+[0,1,2].map(c=>[0,1].map(r=>`<rect x="${36+c*52}" y="${38+r*40}" width="40" height="30" rx="8" fill="${['#4f46e5','#059669','#f59e0b','#db2777','#0284c7','#7c3aed'][c*2+r]}"/>`).join('')).join('')+`<path d="M200 74 L232 74" stroke="#22c55e" stroke-width="3" stroke-dasharray="5 4"/><rect x="238" y="14" width="60" height="116" rx="12" fill="#1f2937"/><rect x="244" y="24" width="48" height="94" rx="6" fill="#4f46e5"/>`+T(160,158,'Connect phone → play a song → make a call',{s:11.5,w:600})),
+speakers:S(`<rect x="90" y="16" width="140" height="110" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><line x1="160" y1="16" x2="160" y2="126" stroke="#cbd5e1"/><line x1="90" y1="71" x2="230" y2="71" stroke="#cbd5e1"/><circle cx="105" cy="31" r="8" fill="#a855f7"/>`+[[50,30],[270,30],[50,112],[270,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#334155"/><circle cx="${x}" cy="${y}" r="7" fill="#94a3b8"/>`).join('')+T(160,150,'Move balance/fader to each corner',{s:12,w:700})+T(160,166,'Only that speaker plays · no crackle',{s:11,f:'#64748b'})),
+charging:S(`<rect x="30" y="50" width="110" height="50" rx="12" fill="#334155"/><rect x="58" y="68" width="54" height="14" rx="7" fill="#0f172a"/><rect x="66" y="72" width="38" height="6" rx="3" fill="#475569"/>`+T(85,122,'USB port',{s:11,w:700})+`<rect x="180" y="96" width="120" height="20" rx="8" fill="#334155"/><rect x="206" y="30" width="68" height="62" rx="10" fill="#1f2937"/><path d="M222 20 q18 -12 36 0 M214 12 q26 -18 52 0" stroke="#22c55e" stroke-width="3" fill="none"/>`+T(240,134,'Wireless pad',{s:11,w:700})+T(160,162,'Phone shows charging on every port',{s:11.5,w:600,f:OK})),
+camera:S(`<rect x="30" y="10" width="260" height="130" rx="12" fill="#0f172a"/><path d="M110 36 L70 130" stroke="#22c55e" stroke-width="3"/><path d="M210 36 L250 130" stroke="#22c55e" stroke-width="3"/><line x1="104" y1="50" x2="216" y2="50" stroke="#22c55e" stroke-width="3"/><line x1="94" y1="80" x2="226" y2="80" stroke="#facc15" stroke-width="3"/><line x1="80" y1="112" x2="240" y2="112" stroke="#ef4444" stroke-width="3"/>`+T(160,162,'Clear picture · guide lines · no water inside camera',{s:11,w:600})),
+horn:S(`<circle cx="130" cy="78" r="56" fill="none" stroke="#334155" stroke-width="10"/><rect x="100" y="60" width="60" height="36" rx="10" fill="${PR}"/><path d="M200 58 q14 20 0 40 M218 46 q22 32 0 64 M236 34 q30 44 0 88" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>`+T(160,160,'Loud and clear',{s:12.5,w:700,f:OK})),
+wipers:S(`<path d="M30 130 L70 20 L250 20 L290 130Z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/><line x1="100" y1="128" x2="170" y2="40" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="128" x2="270" y2="50" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><g fill="#3b82f6"><circle cx="130" cy="92" r="3"/><circle cx="145" cy="80" r="3"/><circle cx="160" cy="96" r="3"/><circle cx="178" cy="84" r="3"/></g>`+T(160,156,'All speeds · washer spray · no streaks',{s:11.5,w:600})),
+defogger:S(`<path d="M50 120 L80 30 L240 30 L270 120Z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/><g stroke="#f97316" stroke-width="2.5"><line x1="80" y1="52" x2="240" y2="52"/><line x1="74" y1="70" x2="246" y2="70"/><line x1="68" y1="88" x2="252" y2="88"/><line x1="62" y1="106" x2="258" y2="106"/></g>`+T(160,152,'Defogger button light ON · lines warm up',{s:11.5,w:600})),
+orvm:S(`<path d="M60 30 Q60 20 70 20 L170 20 Q190 20 190 45 L190 100 Q190 120 170 120 L80 120 Q60 120 60 100 Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><path d="M75 35 L175 35 L175 105 L75 105 Z" fill="#dbeafe"/><path d="M222 104 Q270 92 262 46" stroke="#7c3aed" stroke-width="4" fill="none" stroke-linecap="round"/>`+AR(262,58,262,40,'#7c3aed',4)+T(262,128,'fold',{s:12,w:700,f:'#7c3aed'})+T(160,158,'Adjust up/down/left/right · fold (if fitted)',{s:12,w:600})),
+irvm:S(`<rect x="100" y="12" width="120" height="36" rx="16" fill="#334155"/><rect x="108" y="18" width="104" height="24" rx="11" fill="#bfdbfe"/><rect x="152" y="48" width="16" height="10" rx="3" fill="#64748b"/><path d="M60 170 A100 100 0 0 1 260 170" stroke="#334155" stroke-width="12" fill="none"/><g fill="${PR}"><circle cx="96" cy="128" r="8"/><circle cx="96" cy="150" r="8"/><circle cx="224" cy="128" r="8"/><circle cx="224" cy="150" r="8"/></g>`+T(160,100,'Day/night flip · steering buttons',{s:12,w:600})),
+storage:S(`<rect x="20" y="20" width="280" height="60" rx="14" fill="#cbd5e1"/><rect x="180" y="40" width="100" height="34" rx="6" fill="#94a3b8"/><path d="M180 80 L280 80 L295 130 L165 130Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><rect x="200" y="88" width="60" height="16" rx="4" fill="#fff" stroke="#94a3b8"/>`+T(230,100,'manual',{s:9,w:700})+T(90,118,'Glovebox · armrest',{s:12,w:700})+T(90,136,'opens, closes, latches firmly',{s:11,f:'#64748b'})),
+smell:S(`<path d="M80 130 q-12 -20 0 -40 t0 -40 M120 130 q-12 -20 0 -40 t0 -40 M160 130 q-12 -20 0 -40 t0 -40" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M240 34 C240 34 210 76 210 94 a30 30 0 0 0 60 0 C270 76 240 34 240 34Z" fill="#60a5fa"/>`+T(240,146,'Damp smell',{s:12,w:800,f:BAD})+T(240,162,'= water got in',{s:11,w:600,f:BAD})+T(120,156,'Doors closed · smell',{s:11.5,w:600})),
+gear:S(`<g stroke="#334155" stroke-width="6" stroke-linecap="round"><line x1="70" y1="40" x2="70" y2="110"/><line x1="140" y1="40" x2="140" y2="110"/><line x1="210" y1="40" x2="210" y2="110"/><line x1="70" y1="75" x2="250" y2="75"/><line x1="250" y1="75" x2="250" y2="110"/></g>`+[['1',70,30],['2',70,130],['3',140,30],['4',140,130],['5',210,30],['R',250,130]].map(([n,x,y])=>`<circle cx="${x}" cy="${y-4}" r="13" fill="${n==='R'?'#ef4444':PR}"/>`+T(x,y+1,n,{s:13,f:'#fff',w:800})).join('')+T(160,162,'Every gear goes in smoothly · no grinding (layout varies)',{s:10.5,w:600})),
+straight:S(`<path d="M120 160 L150 10 M200 160 L170 10" stroke="#94a3b8" stroke-width="4"/>`+AR(160,150,160,62,OK,5)+`<circle cx="60" cy="80" r="36" fill="none" stroke="#334155" stroke-width="8"/><line x1="24" y1="80" x2="96" y2="80" stroke="#334155" stroke-width="6"/><circle cx="60" cy="80" r="8" fill="${PR}"/>`+T(60,138,'logo level',{s:11,w:700})+T(262,74,'goes and',{s:12,w:700,f:OK})+T(262,92,'stops straight',{s:12,w:700,f:OK})),
+bump:S(`<line x1="0" y1="130" x2="320" y2="130" stroke="#475569" stroke-width="4"/><path d="M120 130 Q160 96 200 130" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><rect x="40" y="88" width="70" height="30" rx="10" fill="#e0e7ff" stroke="${IN}" stroke-width="2"/><circle cx="56" cy="120" r="8" fill="#1e293b"/><circle cx="94" cy="120" r="8" fill="#1e293b"/><path d="M120 70 q8 10 0 20 M132 64 q12 16 0 32 M144 58 q16 22 0 44" stroke="#a855f7" stroke-width="3" fill="none"/>`+T(240,60,'Music OFF',{s:12,w:700})+T(240,78,'listen for rattles',{s:11,f:'#64748b'})+T(160,158,'Dashboard · doors · roof should stay quiet',{s:11.5,w:600})),
+hillHold:S(`<path d="M10 150 L310 60" stroke="#475569" stroke-width="5"/><g transform="rotate(-16.7 165 90)"><rect x="120" y="62" width="90" height="30" rx="10" fill="#e0e7ff" stroke="${IN}" stroke-width="2"/><circle cx="138" cy="94" r="9" fill="#1e293b"/><circle cx="192" cy="94" r="9" fill="#1e293b"/></g><rect x="36" y="26" width="84" height="34" rx="10" fill="${PR}"/>`+T(78,49,'HOLD ~2s',{s:13,f:'#fff',w:800})+T(232,156,'Car holds before rolling back',{s:11.5,w:700,f:OK})),
+boot:S(`<path d="M50 40 L80 6 L240 6 L270 40" fill="#bfdbfe" stroke="${IN}" stroke-width="2"/><rect x="40" y="40" width="240" height="100" rx="14" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><rect x="60" y="56" width="200" height="74" rx="8" fill="#334155"/><circle cx="120" cy="93" r="28" fill="#1f2937" stroke="#64748b" stroke-width="3"/><circle cx="120" cy="93" r="12" fill="#94a3b8"/><rect x="170" y="78" width="70" height="16" rx="4" fill="#64748b"/><rect x="170" y="100" width="50" height="12" rx="4" fill="#64748b"/>`+T(160,162,'Clean boot · spare wheel · tool kit',{s:11.5,w:600})),
+mats:S(`<path d="M70 14 L250 14 Q270 14 270 34 L270 134 Q270 144 260 144 L60 144 Q50 144 50 134 L50 34 Q50 14 70 14Z" fill="#334155"/><g stroke="#475569" stroke-width="4">`+[34,50,66,82,98,114].map(y=>`<line x1="72" y1="${y}" x2="248" y2="${y}"/>`).join('')+`</g>`+T(160,164,'Fitted, right size, does not slide under pedals',{s:11,w:600})),
+mudflaps:S(`<path d="M50 40 Q130 -14 210 40" stroke="#c7d2fe" stroke-width="14" fill="none"/><circle cx="130" cy="80" r="56" fill="#1f2937"/><circle cx="130" cy="80" r="26" fill="#94a3b8"/><rect x="200" y="56" width="22" height="84" rx="4" fill="#0f172a"/>`+T(262,100,'mud flap',{s:12,w:700})+T(160,164,'Behind each wheel · screwed in firmly',{s:11.5,w:600})),
+under:S(`<rect x="40" y="20" width="240" height="110" rx="40" fill="#1f2937"/><g stroke="#374151" stroke-width="3"><line x1="80" y1="30" x2="60" y2="120"/><line x1="120" y1="25" x2="100" y2="125"/><line x1="160" y1="25" x2="140" y2="125"/><line x1="200" y1="25" x2="180" y2="125"/><line x1="240" y1="25" x2="220" y2="125"/></g><g fill="#64748b"><rect x="30" y="26" width="26" height="40" rx="8"/><rect x="264" y="26" width="26" height="40" rx="8"/><rect x="30" y="86" width="26" height="40" rx="8"/><rect x="264" y="86" width="26" height="40" rx="8"/></g>`+T(160,156,'Torch under arches and floor — black coating visible',{s:11,w:600})),
+freeItems:S(`<rect x="90" y="14" width="140" height="136" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="130" y="6" width="60" height="18" rx="6" fill="#64748b"/>`+[0,1,2,3].map(k=>`<rect x="106" y="${38+k*26}" width="16" height="16" rx="4" fill="${k<3?OK:'#fff'}" stroke="${k<3?OK:'#94a3b8'}" stroke-width="2"/>`+(k<3?`<path d="M109 ${46+k*26} l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>`:'')+L(132,43+k*26,84)).join('')+T(160,166,'Tick each free item on your booking form',{s:11,w:600})),
+invoice:S(DOC(20,14,120,120,'BOOKING FORM')+`<rect x="32" y="98" width="96" height="24" rx="5" fill="#fef08a"/>`+T(80,114,'TOTAL ₹',{s:11,w:800})+DOC(180,14,120,120,'TAX INVOICE')+`<rect x="192" y="98" width="96" height="24" rx="5" fill="#fef08a"/>`+T(240,114,'TOTAL ₹',{s:11,w:800})+T(160,84,'=',{s:30,w:800,f:OK})+T(160,160,'Same price and same charges, line by line',{s:11.5,w:600})),
+insurance:S(`<path d="M30 30 L80 14 L130 30 L130 80 Q130 125 80 145 Q30 125 30 80Z" fill="#e0e7ff" stroke="${IN}" stroke-width="3"/><path d="M58 80 l16 16 l30 -34" stroke="${OK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+['Zero-dep cover','Roadside assist','IDV as agreed','Bank name (loan)'].map((t,k)=>`<circle cx="166" cy="${38+k*30}" r="9" fill="${OK}"/><path d="M161.5 ${38+k*30} l3 3 l6 -6" stroke="#fff" stroke-width="2" fill="none"/>`+T(182,42+k*30,t,{s:12.5,w:600,a:'start'})).join('')),
+regPapers:S(DOC(20,20,85,110,'FORM 21')+DOC(118,20,85,110,'FORM 22')+DOC(216,20,85,110,'TEMP REG')+T(160,160,'Sale cert · Roadworthy cert · Temp registration',{s:10.5,w:600})),
+manual:S(`<rect x="50" y="20" width="130" height="120" rx="8" fill="${PR}"/><rect x="62" y="20" width="10" height="120" fill="${IN}"/>`+T(126,66,"OWNER'S",{s:13,f:'#fff',w:800})+T(126,84,'MANUAL',{s:13,f:'#fff',w:800})+`<circle cx="240" cy="80" r="46" fill="none" stroke="${BAD}" stroke-width="4" stroke-dasharray="6 3"/>`+T(240,76,'DEALER',{s:11,f:BAD,w:800})+T(240,92,'STAMP + DATE',{s:9,f:BAD,w:800})+T(160,162,'Warranty book stamped and dated',{s:11.5,w:600})),
+fastag:S(`<path d="M20 150 L60 20 L260 20 L300 150Z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/><rect x="140" y="20" width="40" height="30" rx="6" fill="#334155"/><rect x="190" y="26" width="58" height="30" rx="5" fill="#fff" stroke="${OK}" stroke-width="2"/>`+T(219,46,'FASTag',{s:10,w:800,f:OK})+T(160,110,'Sticker on windshield + activation SMS',{s:11.5,w:600})),
+loanDocs:S(DOC(30,34,110,110,'SANCTION')+DOC(105,22,110,110,'AGREEMENT')+DOC(180,10,110,110,'EMI SCHEDULE')+T(160,164,'Keep copies of all loan papers',{s:11.5,w:600})),
+signLast:S(DOC(40,14,150,140,'DELIVERY NOTE')+`<rect x="52" y="110" width="126" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>`+T(115,131,'Open issues: …',{s:10.5,w:700,f:'#92400e'})+`<g transform="rotate(35 250 80)"><rect x="236" y="20" width="18" height="110" rx="6" fill="${PR}"/><path d="M236 130 L245 150 L254 130Z" fill="#0f172a"/></g>`+T(262,164,'Sign LAST',{s:12,w:800,f:BAD}))
+};
+
+/* ================= REAL PHOTOS (Wikimedia Commons, free licences — keep the credits) ================= */
+const PH={
+ vin:{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/VIN_-_IMG_0467.JPG/960px-VIN_-_IMG_0467.JPG',p:'https://commons.wikimedia.org/wiki/File:VIN_-_IMG_0467.JPG',a:'Hans Haase',l:'CC BY-SA 3.0',c:'VIN plate seen through the windshield corner'},
+ peel:{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Orange_Peel_Effect.jpg/960px-Orange_Peel_Effect.jpg',p:'https://commons.wikimedia.org/wiki/File:Orange_Peel_Effect.jpg',a:'Stephen Nesbit',l:'CC BY-SA 2.0',c:'Reading a reflection in the paint — bumpy texture shows up clearly'},
+ tcode:{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Tire-code.jpg/960px-Tire-code.jpg',p:'https://commons.wikimedia.org/wiki/File:Tire-code.jpg',a:'Chrismeraz',l:'CC BY-SA 4.0',c:'How to read the size markings on a tyre'},
+ dot:{u:'https://upload.wikimedia.org/wikipedia/commons/6/60/DOT_tire_code.jpg',p:'https://commons.wikimedia.org/wiki/File:DOT_tire_code.jpg',a:'Chrismeraz',l:'CC BY-SA 4.0',c:'DOT code on a real tyre — here 3511 = week 35 of 2011'},
+ hernia:{u:'https://upload.wikimedia.org/wikipedia/commons/d/d6/Tire_hernia.jpg',p:'https://commons.wikimedia.org/wiki/File:Tire_hernia.jpg',a:'Christidy',l:'Public domain',c:'A sidewall bulge — a tyre like this must be replaced'},
+ dip:{u:'https://upload.wikimedia.org/wikipedia/commons/1/11/Engine_oil_dipstick_reading_level.JPG',p:'https://commons.wikimedia.org/wiki/File:Engine_oil_dipstick_reading_level.JPG',a:'Dvortygirl',l:'CC BY-SA 3.0',c:'Oil on a dipstick after wiping and dipping again'},
+ fluid:{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Brake_fluid_reservoir_in_%C5%A0koda_Fabia_I.jpg/960px-Brake_fluid_reservoir_in_%C5%A0koda_Fabia_I.jpg',p:'https://commons.wikimedia.org/wiki/File:Brake_fluid_reservoir_in_%C5%A0koda_Fabia_I.jpg',a:'Frettie',l:'CC BY 3.0',c:'Brake fluid tank with MAX and MIN marks'}
+};
+const photo=k=>{const x=PH[k];return `<figure class="ph"><img loading="lazy" src="${x.u}" alt="${x.c}" onerror="this.closest('figure').remove();mkDots()"><figcaption><span class="phtag">PHOTO</span><b>${x.c}</b><br>Photo: ${x.a} · ${x.l} · <a href="${x.p}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;};
+
+/* ================= DATA ================= */
+const SEC=[
+{t:'Car identity & numbers',ic:'doc',c:'#4f46e5',items:[
+ {t:'VIN matches your papers',h:'17-character number at 3 places on the car',v:['vinPlaces','vinPlate'],p:['vin'],s:['Find the VIN at the windshield corner, the door-pillar sticker and the engine bay (some cars also under the front seat).','Read it character by character against the invoice and booking form.','Every place must show the exact same number.','Note: the VIN shows only the model YEAR (10th character), not the month.'],g:'Same VIN on the car and on every paper',b:'Even one character different — stop and ask'},
+ {t:'Manufacturing month is as agreed',h:'Door-pillar label or Form 22 — not the VIN',v:['sticker','form22'],s:['Open the driver or front passenger door and find the label on the pillar.','Look for "MFD" or "Date of manufacture" (month and year).','You can also ask for Form 22 — it shows the month and year of manufacture.','Compare with the month written on your booking form.'],g:'Month and year match what you agreed',b:'Older than agreed — ask for another car or an extra discount in writing'},
+ {t:'Engine number matches the invoice',h:'Stamped on the engine block',v:['engineNo'],s:['Ask the PDI staff to show you the engine number.','Compare it with the invoice and Form 22.'],g:'Same number',b:'Different, or "can\'t show" — do not accept'},
+ {t:'Odometer reading is low',h:'Note the km before any test drive',v:['odo'],s:['Switch the ignition ON and read the ODO on the cluster.','Write the reading in the notes.'],g:'Usually below ~50 km',b:'Above ~100 km — ask why (demo car? long transport?)'},
+ {t:'Variant, colour and features are correct',h:'Badge, colour name and key features',v:['badge'],s:['Check the model and variant badges on the boot.','Check the colour name on your papers.','Check 2–3 key features of your variant (screen, sunroof, wheels etc.).'],g:'Exactly what you booked',b:'Different variant or a missing feature'}
+]},
+{t:'Paint & body',ic:'brush',c:'#e11d48',items:[
+ {t:'Low-angle look along every panel',h:'Best way to spot repaint and dents',v:['lowAngle'],p:['peel'],s:['Bend down to the height of the panel.','Look along it towards a tube light or the sky.','Do it once in sunlight and once in shade.'],g:'Reflection stays straight and sharp',b:'Wavy or blurry reflection = repaint or dent repair'},
+ {t:'Every panel is the same shade',h:'Door vs fender vs bumper',v:['shade'],s:['Stand 2–3 steps back from each corner of the car.','Compare panels that touch each other.'],g:'Same colour everywhere',b:'One panel lighter or darker = repainted'},
+ {t:'No paint on rubbers or plastic',h:'Overspray is a repaint sign',v:['overspray'],s:['Check door rubbers, window beadings, black plastic trims and badges.','Look for tiny paint dots or rough paint edges.'],g:'Clean black rubber',b:'Paint dots on rubber = panel was painted again'},
+ {t:'Panel gaps are even',h:'Bonnet, doors and boot — left and right',v:['gap'],s:['Run a finger along each gap.','Compare the left side of the car with the right side.'],g:'Same gap from top to bottom',b:'Wider at one end = panel removed or hit'},
+ {t:'No scratches, dents or chips',h:'Check the hidden spots',v:['carSpots'],s:['Check bumper corners and bottoms, door edges, roof, bonnet front edge and mirror covers.','On dark colours, shine the phone torch at an angle.'],g:'Clean surface',b:'Scratch or dent — photo it and get it written down'},
+ {t:'Wipe one dusty spot with tissue',h:'Dust hides swirl marks',v:['wipe'],s:['Gently wipe a small area with a clean tissue.','Look at it in sunlight.'],g:'Even, glossy paint',b:'Heavy swirls or circles = rough polishing'},
+ {t:'All glass has the same brand logo',h:'Small print in each glass corner',v:['glass'],s:['Check the logo on the windshield, every window and the rear glass.','Note the small year dots or number too.'],g:'Same brand on all glass',b:'One different = that glass was replaced'},
+ {t:'No rust on door, bonnet and boot edges',h:'Use the phone torch',v:['rust'],s:['Open each door and check the bottom inside edge.','Check the bonnet and boot lid edges.'],g:'Clean paint',b:'Brown spots or paint bubbles'}
+]},
+{t:'Tyres & wheels',ic:'tyre',c:'#d97706',items:[
+ {t:'All tyres are the same brand and size',h:'4 tyres + spare',v:['tyre'],p:['tcode'],s:['Read the brand and size (for example 195/65 R15) on each tyre.'],g:'All match',b:'Mixed brands or sizes'},
+ {t:'Tyre date is recent',h:'4-digit code after "DOT" on the sidewall',v:['dot'],p:['dot'],s:['Find the 4-digit code after "DOT" — check both sides of the tyre.','First 2 digits = week, last 2 digits = year.'],g:'Made within ~6 months',b:'Much older — ask for fresh tyres or a discount in writing'},
+ {t:'No cuts, cracks or bulges',h:'Check both sidewalls',v:['bulge'],p:['hernia'],s:['Look at the outer sidewall of each tyre.','Turn the steering fully to see the inner side of the front tyres.'],g:'Smooth sidewall',b:'Bulge, cut or crack — that tyre must be replaced'},
+ {t:'Spare wheel is new',h:'Lift the boot floor',v:['boot','tyre'],s:['Lift the boot floor board.','Check the spare is new, inflated and has a recent date.'],g:'New spare, recent date',b:'Used or old spare'},
+ {t:'Wheels, covers and nuts are OK',h:'Alloys or wheel covers',v:['wheel'],s:['Check each wheel for scratches.','Check wheel covers are all there and not cracked.'],g:'Clean wheels, all nuts present',b:'Scuffed alloy or missing cover'},
+ {t:'Jack, wheel spanner and tow hook present',h:'Usually under the boot floor',v:['tools'],s:['Open the tool tray and match it with the list in the owner\'s manual.'],g:'Full kit',b:'Anything missing'}
+]},
+{t:'Under the bonnet',ic:'wrench',c:'#0d9488',items:[
+ {t:'Engine bay is clean and dry',h:'No oily wet spots',v:['engine'],s:['Open the bonnet.','Shine the torch around the engine and gearbox joints.'],g:'Dry — light dust is fine',b:'Wet, oily or shiny patches = leak'},
+ {t:'Engine oil level is correct',h:'Ask staff to pull the dipstick',v:['dipstick'],p:['dip'],s:['Engine off, car on flat ground.','Pull the dipstick, wipe it, push it back, pull again.','Look where the oil line is.'],g:'Between MIN and MAX, golden colour',b:'Below MIN, or very black oil'},
+ {t:'Coolant and brake fluid between MIN and MAX',h:'See-through plastic tanks',v:['reservoir'],p:['fluid'],s:['Find the coolant tank and the brake fluid tank.','Look at the level from the side.'],g:'Between the two lines',b:'Below MIN'},
+ {t:'Battery date is recent',h:'Sticker or code on the battery',v:['battery'],s:['Look for a date sticker or code on the top or side of the battery.','If it is a code, ask staff to read it for you.'],g:'Within ~3–6 months',b:'Much older — ask for a fresh battery in writing'},
+ {t:'No cut or taped wires',h:'Only factory plugs',v:['wires'],s:['Look around the battery, headlamps and fuse box.'],g:'Clean factory connectors',b:'Tape joints or cut wires'},
+ {t:'Nothing drips under the car',h:'Check the ground',v:['drip'],s:['Shine the torch under the front of the car.','After the drive, check the spot where it was parked.'],g:'Dry floor (clear AC water is normal)',b:'Oil or coloured fluid spots'}
+]},
+{t:'Lights (with a helper)',ic:'bulb',c:'#ea580c',items:[
+ {t:'Headlamps: low beam and high beam',h:'Both sides',v:['frontLights'],s:['Turn on low beam, then high beam, then flash.'],g:'Both sides bright, same colour',b:'One side dim or not working'},
+ {t:'Daytime running lights (DRL)',h:'Front light strip',f:1,v:['frontLights'],s:['Start the engine and look at the DRL strip.'],g:'Whole strip lit',b:'Part of the strip dark'},
+ {t:'Indicators: front, side/mirror and rear',h:'Left and right',v:['rearLights'],s:['Turn on the left, then the right indicator.','A helper checks front, side/mirror and rear.'],g:'All blink at normal speed',b:'Very fast blinking = one bulb out'},
+ {t:'Hazard lights',h:'All indicators together',v:['hazard'],s:['Press the hazard button.'],g:'All indicators blink together',b:'Any one dark'},
+ {t:'Brake lights, including the top centre light',h:'Helper, or a wall reflection',v:['rearLights','reflection'],s:['Press the brake pedal.','A helper watches, or reverse near a wall or glass and look in the mirror.'],g:'Both sides + top centre light up',b:'Any one dark'},
+ {t:'Reverse light',h:'White light at the back',v:['reverseLight'],s:['Engine on, select reverse (clutch or brake pressed).'],g:'White light comes on',b:'No light'},
+ {t:'Number plate light',h:'Rear plate area',v:['plateLight'],s:['Turn on the parking lights and look at the rear plate.'],g:'Lit',b:'Dark'},
+ {t:'Cabin, map and boot lights',h:'Inside lights',v:['cabinLight'],s:['Open the doors and boot, press the map light buttons.'],g:'All work',b:'Any dark'},
+ {t:'No moisture inside headlamps or tail lamps',h:'Look closely at the glass',v:['moisture'],s:['Look inside each lamp for water drops or fog.'],g:'Clear and dry',b:'Drops or fog inside'}
+]},
+{t:'Start & idle',ic:'key',c:'#7c3aed',items:[
+ {t:'Do a cold start yourself',h:'Car not started before you arrive',v:['pushStart'],s:['Touch the bonnet — it should be cool.','Press the clutch (manual) or brake (automatic) and start.'],g:'Starts quickly and settles smoothly',b:'Hard start, or bonnet already hot (someone ran it)'},
+ {t:'All warning lights go OFF',h:'Within a few seconds after start',v:['cluster'],s:['Watch the cluster while the engine starts.'],g:'Only normal reminders stay (like seatbelt)',b:'Engine, airbag, ABS or battery light stays on'},
+ {t:'Idle sounds smooth and steady',h:'Listen for 1–2 minutes',v:['rpm'],s:['Listen at the open bonnet and inside the cabin.','Watch the RPM needle.'],g:'Even sound, steady needle',b:'Ticking, knocking, rattling or needle jumping'},
+ {t:'No coloured smoke from the exhaust',h:'Look after the first few seconds',v:['smoke'],s:['Stand behind the car after it starts.'],g:'Thin white vapour that goes away (normal when cold)',b:'Blue or black smoke'},
+ {t:'Tyre pressures show on the cluster',h:'TPMS',f:1,v:['tpms'],s:['Find the tyre pressure page on the cluster.'],g:'All 4 values shown and similar',b:'Warning or a missing value'}
+]},
+{t:'Inside the car',ic:'seat',c:'#0284c7',items:[
+ {t:'Seats clean, no cuts or loose stitching',h:'Front and rear',v:['seat'],s:['Check every seat, also under any plastic covers.'],g:'Clean and tight',b:'Stain, cut or loose thread'},
+ {t:'Driver seat adjustments work',h:'Forward/back, recline, height',v:['seatAdjust'],s:['Try every lever or button.'],g:'Smooth and locks firmly',b:'Stuck or loose'},
+ {t:'Every seatbelt locks when pulled hard',h:'Test each belt',v:['belt'],s:['Pull the belt slowly — it should come out.','Pull it fast — it must lock.'],g:'Locks on a fast pull',b:'Does not lock'},
+ {t:'Roof lining clean, no water marks',h:'Check edges and around the sunroof',v:['headliner'],s:['Look at the headliner, especially near the edges and pillars.'],g:'Clean',b:'Stains or water marks'},
+ {t:'Sunroof: open, close, tilt and sunshade',h:'Movement and rubber seal',f:1,v:['sunroof'],s:['Open fully, close, and tilt.','Open and close the sunshade.','Look at the rubber seal.'],g:'Smooth, quiet, seal clean',b:'Noise, jerks or damaged seal'},
+ {t:'All windows: up, down and one-touch',h:'Every door',v:['window'],s:['Test each window from its own switch and from the driver\'s switch.'],g:'Smooth and quiet',b:'Slow, noisy or stuck'},
+ {t:'Both keys lock, unlock and start',h:'Test key 1 and key 2',v:['keys'],s:['Test each key on its own.'],g:'Both work',b:'Only one works'},
+ {t:'AC gets cold in 2–3 minutes',h:'All fan speeds and modes',v:['ac'],s:['AC on, lowest temperature.','Try every fan speed and every air mode.'],g:'Cold air at all speeds',b:'Weak cooling or a bad smell'},
+ {t:'Rear AC vents blow air',h:'Back seat comfort',f:1,v:['rearVents'],s:['Hold your hand at the rear vents.'],g:'Air flows',b:'No air'},
+ {t:'Touchscreen works everywhere',h:'No dead spots',v:['screen'],s:['Touch all four corners and the centre.','Open each menu once.'],g:'Responds everywhere',b:'Dead spot, lines or flicker'},
+ {t:'Phone connects (Android Auto / CarPlay / Bluetooth)',h:'Music and calls',f:1,v:['phoneConnect'],s:['Connect your phone.','Play a song and make a call.'],g:'Connects, clear sound and mic',b:'Won\'t connect'},
+ {t:'All speakers play clearly',h:'Use balance and fader',v:['speakers'],s:['Play music.','Move balance/fader to each corner.'],g:'Each speaker plays, no crackle',b:'Silent or crackling speaker'},
+ {t:'Charging ports and wireless charger work',h:'Every port',f:1,v:['charging'],s:['Test every USB port and the wireless pad with your phone.'],g:'Phone charges',b:'Not charging'},
+ {t:'Reverse camera and parking sensors',h:'Clear picture, guide lines, beeps',f:1,v:['camera'],s:['Select reverse and look at the screen.','A helper walks slowly behind the car to test the beeps.'],g:'Clear picture, lines show, beeps work',b:'Blurry, water inside, no beep'},
+ {t:'Horn',h:'Both tones if fitted',v:['horn'],s:['Press the horn.'],g:'Loud and clear',b:'Weak or none'},
+ {t:'Wipers and washer, front and rear',h:'All speeds',v:['wipers'],s:['Try every wiper speed and the washer spray.'],g:'Clean wipe, sprays work',b:'Streaks, noise or no spray'},
+ {t:'Rear defogger',h:'Heater lines on rear glass',v:['defogger'],s:['Press the defogger button — its light should come on.'],g:'Works',b:'No light'},
+ {t:'Outside mirrors adjust and fold',h:'Both sides',v:['orvm'],s:['Adjust both mirrors with the switch.','Test folding, if your car has it.'],g:'Smooth movement',b:'Stuck or noisy'},
+ {t:'Inside mirror and steering buttons',h:'Day/night flip, controls',v:['irvm'],s:['Flip the inside mirror day/night.','Test volume, call and other steering buttons.'],g:'All work',b:'Any button dead'},
+ {t:'Glovebox, armrest and storage lids',h:'Open and close',v:['storage'],s:['Open and close every lid.'],g:'Smooth, latches firmly',b:'Rattle or broken latch'},
+ {t:'No bad smell inside',h:'Smoke, damp or burnt',v:['smell'],s:['Close all doors and smell the cabin.'],g:'Only new-car smell',b:'Damp smell = water got in'}
+]},
+{t:'Short test drive',ic:'wheel',c:'#059669',items:[
+ {t:'Clutch and gear changes are smooth',h:'Manual: clutch · Automatic: shifts',v:['gear'],s:['Manual: try every gear and reverse.','Automatic: watch the shifts while speeding up gently.'],g:'Smooth, no grinding or jerks',b:'Grinding, hard shifts or clutch judder'},
+ {t:'Brakes stop straight, no noise',h:'One firm stop at low speed',v:['straight'],s:['At 20–30 km/h in a safe place, brake firmly.'],g:'Car stays straight, no noise',b:'Pulls to one side or squeals'},
+ {t:'Steering is centred',h:'Car goes straight with light hands',v:['straight'],s:['On a straight, flat road, hold the wheel lightly.'],g:'Logo level, car goes straight',b:'Wheel tilted or car pulls'},
+ {t:'No rattles over a speed breaker',h:'Music off, listen',v:['bump'],s:['Drive slowly over a speed breaker with the music off.'],g:'Quiet and solid',b:'Rattle from dash, doors or roof'},
+ {t:'Hill start assist holds on a slope',h:'Use a ramp',f:1,v:['hillHold'],s:['Stop on a ramp and release the brake.'],g:'Car holds for ~2 seconds',b:'Rolls back at once'},
+ {t:'No warning light during the drive',h:'Glance at the cluster',v:['cluster'],s:['Glance at the cluster during the drive.'],g:'Clean cluster',b:'Any warning light'}
+]},
+{t:'Boot & promised extras',ic:'gift',c:'#db2777',items:[
+ {t:'Boot clean and complete',h:'Floor, spare, tools',v:['boot'],s:['Check the boot floor, spare and tool kit.'],g:'Clean and complete',b:'Dirty, damaged or missing items'},
+ {t:'Floor mats fitted (if promised)',h:'Match with your booking form',v:['mats'],s:['Check every mat is fitted and the right size.'],g:'Fitted',b:'Missing'},
+ {t:'Mud flaps fitted (if promised)',h:'All four wheels',v:['mudflaps'],s:['Check behind all four wheels.'],g:'Fitted firmly',b:'Missing or loose'},
+ {t:'Underbody coating done (if promised)',h:'Look under the car',v:['under'],s:['Shine the torch under the wheel arches and floor.'],g:'Black coating visible',b:'Bare metal = not done'},
+ {t:'Every free item on the booking form is given',h:'Tick one by one',v:['freeItems'],s:['Read the free items on your booking form aloud and check each one.'],g:'All given',b:'Anything missing — get it written on the delivery note'}
+]},
+{t:'Papers before you leave',ic:'folder',c:'#475569',items:[
+ {t:'Final tax invoice — same price as agreed',h:'Line by line',v:['invoice'],s:['Compare every line with your booking form or quote.'],g:'Same price and breakup',b:'New charges added'},
+ {t:'Insurance policy is correct',h:'Cover type and bank name',v:['insurance'],s:['Check the cover (for example zero-dep, roadside assistance), the IDV and your name.','If you have a loan, the bank\'s name must be on the policy.'],g:'All as agreed',b:'Wrong cover or bank name missing'},
+ {t:'Registration papers',h:'Form 21, Form 22, temporary registration',v:['regPapers'],s:['Collect the papers, or check that registration has been applied for.'],g:'All present',b:'Missing'},
+ {t:'Both keys handed over',h:'Before you drive out',v:['keys'],s:['Take both keys before you leave.'],g:'2 keys',b:'Only 1'},
+ {t:'Owner\'s manual, warranty and service book',h:'Stamped and dated',v:['manual'],s:['Check the warranty start date and the dealer stamp.'],g:'Stamped and dated',b:'Not stamped'},
+ {t:'FASTag fitted and active',h:'Windshield sticker',v:['fastag'],s:['Check the tag on the windshield and the activation SMS.'],g:'Active',b:'Not active'},
+ {t:'Copy of loan papers',h:'If you took a loan',v:['loanDocs'],s:['Collect the sanction letter, agreement and EMI schedule.'],g:'All copies with you',b:'Missing'},
+ {t:'Sign the delivery note LAST',h:'Only after everything is OK',v:['signLast'],s:['Write any open issues on the delivery note before you sign.'],g:'Issues written and signed by the dealer',b:'Signing "all OK" with open issues'}
+]}
+];
+/*DOM*/
+/* ================= STATE ================= */
+const KEY='newCarPdiV2';
+let canStore=true;
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){canStore=false}
+let st={c:{},i:{},n:{},theme:null};
+if(canStore){try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}}
+const save=()=>{if(canStore)try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+if(!canStore)$('warn').style.display='block';
+const FLAT=[];SEC.forEach((sec,s)=>sec.items.forEach((it,i)=>FLAT.push({s,i,id:s+'_'+i})));
+const TOTAL=FLAT.length;
+let filter='all',celebrated=null,cur=0,pend=false;
+/* status per check: 'p' = passed, 'x' = issue. Older saves are converted here. */
+Object.keys(st.c).forEach(k=>{if(st.c[k]!=='p'&&st.c[k]!=='x'){if(st.c[k])st.c[k]='p';else delete st.c[k];}});
+Object.keys(st.i||{}).forEach(k=>{if(st.i[k])st.c[k]='x';});st.i={};
+Object.keys(st.n).forEach(k=>{if(/^\d+$/.test(k)){if(st.n[k]){const t='i'+k+'_0';st.n[t]=(st.n[t]?st.n[t]+' | ':'')+st.n[k];}delete st.n[k];}});
+const noteOf=id=>(st.n['i'+id]||'').trim();
+Object.keys(st.c).forEach(k=>{if(st.c[k]==='x'&&!noteOf(k))st.n['i'+k]='Issue (no note written)';});
+const SHORT=['Identity','Paint','Tyres','Engine','Lights','Start','Interior','Drive','Extras','Papers'];
+
+/* ================= STATIC ICONS ================= */
+$('logoIc').innerHTML=ic('car');$('ringIc').innerHTML=ic('check');
+$('bannerIc').innerHTML=ic('book');$('bannerChev').innerHTML=ic('chevR');
+$('t1').innerHTML=ic('list');$('t2').innerHTML=ic('alert');$('t3').innerHTML=ic('book');$('t4').innerHTML=ic('dots');
+['dClose','iClose','gClose','mClose'].forEach(k=>$(k).innerHTML=ic('x'));
+$('dPrev').innerHTML=ic('chevL');$('dNext').innerHTML=ic('chevR');
+$('bCopy').innerHTML=ic('copy')+'Copy list';$('bShare').innerHTML=ic('share')+'Share';
+const CK='<svg class="tk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="xk" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
+/* ================= RENDER LIST ================= */
+let html='',chips='',idx=0;
+SEC.forEach((sec,s)=>{
+  chips+=`<button class="chip" style="--c:${sec.c}" data-go="${s}" id="chip${s}">${SHORT[s]}<span class="tn" id="cc${s}"></span></button>`;
+  html+=`<section class="sec" id="sec${s}" style="--c:${sec.c}"><button class="sh" data-sec="${s}"><div class="tile">${ic(sec.ic)}</div><div class="tx"><b>${sec.t}</b><div class="meta"><div class="bar"><i id="sb${s}"></i></div><span class="cnt tn" id="sc${s}"></span></div></div><span class="chev">${ic('chevD')}</span></button><div class="rows">`;
+  sec.items.forEach((it,i)=>{
+    const id=s+'_'+i;
+    html+=`<div class="row" id="r${id}" data-idx="${idx++}"><button class="ck" data-ck="${id}" aria-label="Mark passed">${CK}</button><div class="th">${IMG[it.v[0]]}</div><div class="rt"><b>${it.t}${it.f?'<span class="tg fit">If fitted</span>':''}<span class="tg is" id="is${id}" style="display:none">Issue</span></b><span>${it.h}</span><span class="pn" id="pn${id}"></span></div>${ic('chevR','i go')}<span class="pst" id="ps${id}"></span></div>`;
+  });
+  html+=`</div></section>`;
+});
+$('secs').innerHTML=html;$('chips').innerHTML=chips;
+
+/* ================= DETAIL ================= */
+function renderDetail(){
+  const {s,i,id}=FLAT[cur],sec=SEC[s],it=sec.items[i],multi=it.v.length+(it.p||[]).length>1;
+  $('dSheet').style.setProperty('--c',sec.c);
+  $('dPos').textContent=`${cur+1} of ${TOTAL}`;
+  $('dBody').innerHTML=`<span class="crumb">${ic(sec.ic)}${sec.t}</span>
+   <h2 class="dt">${it.t}</h2><p class="dh">${it.h}${it.f?' · <b>if fitted</b>':''}</p>
+   <div class="car${multi?' multi':''}" id="car">${it.v.map(k=>`<figure>${IMG[k]}</figure>`).join('')}${(it.p||[]).map(photo).join('')}</div>
+   <div class="dots" id="dots"></div>${multi?'<div class="swipe">Swipe for more pictures</div>':''}
+   <div class="card2"><div class="h6">${ic('hand')}How to check</div><ol class="steps">${it.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>
+   <div class="gb"><div class="g"><div class="lb">${ic('check')}GOOD</div>${it.g}</div><div class="b"><div class="lb">${ic('x')}PROBLEM</div>${it.b}</div></div>
+   <div class="card2" id="noteCard"><div class="h6">${ic('pen')}<span id="noteLb">Your notes</span></div><textarea class="note" id="dNote" placeholder="km reading, date codes, photo names…"></textarea></div>`;
+  const n=$('dNote');n.value=st.n['i'+id]||'';n.oninput=()=>{st.n['i'+id]=n.value;save();updNote(id);};
+  mkDots();const car=$('car');car.onscroll=()=>{const k=Math.round(car.scrollLeft/(car.firstElementChild.offsetWidth+10));$('dots').querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k));};
+  paintBtns();
+  $('dPrev').disabled=cur===0;$('dNext').disabled=cur===TOTAL-1;
+  $('dBody').scrollTop=0;
+}
+function paintBtns(){
+  const id=FLAT[cur].id,v=st.c[id],need=pend||v==='x';
+  $('dIss').className='btn dng'+(v==='x'?' on':'');$('dIss').innerHTML=ic('x')+(v==='x'?'Issue marked':pend?'Save issue':'Issue');
+  $('dDone').className='btn pass'+(v==='p'?' on':'');$('dDone').innerHTML=ic('check')+'Passed';
+  $('noteCard').classList.toggle('req',need);
+  $('noteLb').textContent=need?'What is wrong? (needed for an issue)':'Your notes';
+  $('dNote').placeholder=need?'Example: scratch on rear bumper, left corner…':'km reading, date codes, photo names…';
+}
+function mkDots(){const car=$('car'),d=$('dots');if(!car||!d)return;const n=car.children.length;car.classList.toggle('multi',n>1);d.innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k?'':'on'}"></i>`).join(''):'';}
+function updNote(id){const t=noteOf(id),pn=$('pn'+id);pn.textContent=t?'Note: '+t:'';pn.classList.toggle('has',!!t);}
+function askNote(){const c=$('noteCard'),n=$('dNote');c.classList.add('req','shake');setTimeout(()=>c.classList.remove('shake'),450);c.scrollIntoView({behavior:'smooth',block:'center'});n.focus({preventScroll:true});toast('Write what is wrong first');}
+function needNote(){const id=FLAT[cur].id;if((pend||st.c[id]==='x')&&!noteOf(id)){askNote();return true;}return false;}
+function go(d){if(needNote())return;pend=false;const k=cur+d;if(k>=0&&k<TOTAL){cur=k;renderDetail();}}
+function openDetail(k){cur=k;pend=false;renderDetail();openSheet('dSheet');}
+$('dPrev').onclick=()=>go(-1);
+$('dNext').onclick=()=>go(1);
+$('dIss').onclick=()=>{const id=FLAT[cur].id;
+  if(st.c[id]==='x'){delete st.c[id];pend=false;save();refresh();paintBtns();toast('Issue removed');return;}
+  if(!noteOf(id)){pend=true;paintBtns();askNote();return;}
+  st.c[id]='x';pend=false;save();refresh();paintBtns();vib();toast('Issue saved');if(cur<TOTAL-1)setTimeout(()=>go(1),380);};
+$('dDone').onclick=()=>{const id=FLAT[cur].id;pend=false;
+  if(st.c[id]==='p'){delete st.c[id];save();refresh();paintBtns();return;}
+  st.c[id]='p';save();refresh();paintBtns();vib();if(cur<TOTAL-1)setTimeout(()=>go(1),320);};
+
+/* ================= SHEETS ================= */
+let pushed=false;
+function hideSheets(){if($('dSheet').classList.contains('on')){const id=FLAT[cur].id;if(st.c[id]==='x'&&!noteOf(id)){delete st.c[id];save();refresh();toast('Issue removed — no note was written');}pend=false;}$('scrim').classList.remove('on');document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'));document.body.style.overflow='';setTab('list');}
+function openSheet(id){document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'));$('scrim').classList.add('on');$(id).classList.add('on');document.body.style.overflow='hidden';if(!pushed){history.pushState({sheet:1},'');pushed=true;}}
+function closeSheets(){if(pushed){pushed=false;history.back();}hideSheets();}
+window.addEventListener('popstate',()=>{pushed=false;hideSheets();});
+$('scrim').onclick=closeSheets;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets();});
+function setTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));}
+
+/* issues */
+function issues(){return FLAT.map((f,k)=>({...f,k})).filter(f=>st.c[f.id]==='x');}
+function openIssues(){
+  const L=issues();
+  $('iList').innerHTML=L.map(f=>{const it=SEC[f.s].items[f.i],note=st.n['i'+f.id];return `<button class="lrow" data-open="${f.k}"><div class="th">${IMG[it.v[0]]}</div><div class="rt"><b>${it.t}</b><span>${SEC[f.s].t}${note?' · '+esc(note):''}</span></div>${ic('chevR','i go')}</button>`;}).join('');
+  $('iNone').style.display=L.length?'none':'block';
+  setTab('issues');openSheet('iSheet');
+}
+function issueText(){const L=issues();return 'New car PDI — issues found ('+new Date().toLocaleDateString()+')\n'+(L.length?L.map((f,k)=>{const it=SEC[f.s].items[f.i],n=st.n['i'+f.id];return `${k+1}. ${it.t} [${SEC[f.s].t}]${n?' — '+n:''}`;}).join('\n'):'No issues marked.');}
+$('bCopy').onclick=async()=>{const t=issueText();try{await navigator.clipboard.writeText(t);toast('Copied to clipboard');}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied to clipboard');}catch(_){toast('Copy not allowed here');}a.remove();}};
+$('bShare').onclick=()=>{const t=issueText();if(navigator.share)navigator.share({title:'PDI issues',text:t}).catch(()=>{});else $('bCopy').click();};
+
+/* guide */
+const G=[['sun','#d97706','<b>Daylight only</b>, no rain. Keep <b>1.5–2 hours</b>. Don\'t let anyone rush you.'],['phone','#4f46e5','Bring your <b>phone</b> (torch + camera) and a clean white <b>tissue</b>.'],['users','#0284c7','Take <b>one helper</b> to watch the lights while you press the switches.'],['clock','#7c3aed','Ask the dealer <b>not to start the car before you arrive</b>. A cold start tells you more.'],['list','#059669','Tap any point to open its <b>picture guide</b>. Then tap <b>Passed</b> if it is OK, or <b>Issue</b> if something is wrong. Both count as checked.'],['camera','#db2777','Take a <b>photo of every problem</b> and tap <b>Issue</b>. A short note is needed for every issue. All issues go into one list you can share.'],['pen','#475569','<b>Don\'t sign "received in good condition"</b> until every issue is fixed or written down by the dealer.']];
+const RF=['Signs of repaint, a dent, or a replaced panel or glass','Odometer much higher than ~100 km without a good reason','VIN or manufacturing month different from your papers','Tyres or battery much older than ~6 months (unless a discount is agreed in writing)','A warning light that stays on, water marks inside, or an oil leak'];
+$('gBody').innerHTML=`<ul class="gl">${G.map(([k,c,t])=>`<li style="--c:${c}"><div class="gi">${ic(k)}</div><div>${t}</div></li>`).join('')}</ul>
+<div class="card2" style="background:var(--badbg)"><div class="h6" style="color:var(--bad)">${ic('alert')}Ask for a different car if</div><ul class="gl" style="margin:0">${RF.map(t=>`<li style="--c:#dc2626"><div class="gi">${ic('x')}</div><div>${t}</div></li>`).join('')}</ul></div>`;
+
+/* more */
+function renderMore(){const dark=document.documentElement.dataset.theme==='dark';
+  $('mBody').innerHTML=`<button class="set" id="mTheme"><div class="gi">${ic(dark?'sun':'moon')}</div>Appearance<span class="v">${dark?'Dark':'Light'}</span></button>
+  <button class="set" id="mOpen"><div class="gi">${ic('expand')}</div>Open all sections</button>
+  <button class="set" id="mClose2"><div class="gi">${ic('shrink')}</div>Close all sections</button>
+  <button class="set" id="mPrint"><div class="gi">${ic('print')}</div>Print / Save as PDF</button>
+  <button class="set dng" id="mReset"><div class="gi">${ic('trash')}</div>Reset all progress</button>
+  <p class="about">${ic('info','i')} Your ticks, issues and notes are saved only in this browser on this device. Nothing is uploaded.<br>General guide for new car buyers — not advice from any carmaker or dealer.</p>
+  <div class="card2"><div class="h6">${ic('camera')}Photo credits</div><ul class="credits">${Object.values(PH).map(x=>`<li><a href="${x.p}" target="_blank" rel="noopener">${x.c}</a> — ${x.a}, ${x.l}</li>`).join('')}</ul><p class="about" style="margin-top:10px">Photos are loaded from Wikimedia Commons and need internet. All drawings are original to this page.</p></div>`;
+  $('mTheme').onclick=()=>{st.theme=dark?'light':'dark';save();applyTheme();renderMore();};
+  $('mOpen').onclick=()=>{document.querySelectorAll('.sec').forEach(x=>x.classList.remove('closed'));closeSheets();};
+  $('mClose2').onclick=()=>{document.querySelectorAll('.sec').forEach(x=>x.classList.add('closed'));closeSheets();};
+  $('mPrint').onclick=()=>{closeSheets();setTimeout(()=>window.print(),350);};
+  $('mReset').onclick=()=>{if(confirm('Clear all ticks, issues and notes?')){st={c:{},i:{},n:{},theme:st.theme};save();location.reload();}};
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+  const ck=e.target.closest('[data-ck]');
+  if(ck){const id=ck.dataset.ck;if(st.c[id]==='x'){openDetail(+ck.closest('.row').dataset.idx);return;}if(st.c[id])delete st.c[id];else st.c[id]='p';save();refresh();vib();return;}
+  const op=e.target.closest('[data-open]');if(op){openDetail(+op.dataset.open);return;}
+  const row=e.target.closest('.row');if(row){openDetail(+row.dataset.idx);return;}
+  const sh=e.target.closest('[data-sec]');if(sh){$('sec'+sh.dataset.sec).classList.toggle('closed');return;}
+  const go=e.target.closest('[data-go]');if(go){const el=$('sec'+go.dataset.go);el.classList.remove('closed');el.scrollIntoView({behavior:'smooth'});return;}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b===f));refresh();return;}
+  const tb=e.target.closest('[data-tab]');
+  if(tb){const t=tb.dataset.tab;if(t==='list'){closeSheets();window.scrollTo({top:0,behavior:'smooth'});}
+    else if(t==='issues')openIssues();else if(t==='guide'){setTab('guide');openSheet('gSheet');}else{renderMore();setTab('more');openSheet('mSheet');}}
+});
+$('guideBanner').onclick=()=>{setTab('guide');openSheet('gSheet');};
+
+/* ================= REFRESH ================= */
+function refresh(){
+  let pass=0,iss=0,shown=0,ih='';
+  SEC.forEach((sec,s)=>{
+    let d=0,b=0,vis=0;
+    sec.items.forEach((it,i)=>{
+      const id=s+'_'+i,el=$('r'+id),v=st.c[id],p=v==='p',x=v==='x';
+      el.classList.toggle('done',p);el.classList.toggle('issue',x);
+      $('is'+id).style.display=x?'inline-block':'none';
+      $('ps'+id).textContent=x?'ISSUE':p?'PASSED':'NOT CHECKED';
+      updNote(id);
+      if(p)d++;
+      if(x){b++;ih+=`<li><b>${it.t}</b> <span>(${sec.t})</span><br>${esc(noteOf(id))}</li>`;}
+      const show=filter==='all'||(filter==='todo'&&!v)||(filter==='done'&&p)||(filter==='issue'&&x);
+      el.classList.toggle('hide',!show);if(show)vis++;
+    });
+    pass+=d;iss+=b;shown+=vis;const n=sec.items.length,ch=d+b;
+    $('sc'+s).textContent=`${ch}/${n}`;$('sb'+s).style.width=(ch/n*100)+'%';
+    $('cc'+s).textContent=`${ch}/${n}`;
+    $('chip'+s).classList.toggle('full',ch===n&&!b);$('chip'+s).classList.toggle('bad',b>0);
+    $('sec'+s).style.display=vis?'':'none';
+  });
+  $('empty').style.display=shown?'none':'block';
+  const ch=pass+iss,p=Math.round(ch/TOTAL*100);
+  $('hPct').textContent=p+'%';$('pctPill').textContent=p+'%';
+  $('hSub').textContent=`${ch} of ${TOTAL} checked`;
+  $('ringc').style.strokeDashoffset=232.5*(1-ch/TOTAL);
+  $('sDone').textContent=pass;$('sLeft').textContent=TOTAL-ch;$('sIss').textContent=iss;
+  $('badge').textContent=iss;$('badge').style.display=iss?'grid':'none';
+  $('pIss').innerHTML=`<h3>${iss?'Issues found: '+iss:'No issues marked'}</h3>${iss?'<ol>'+ih+'</ol>':''}`;
+  if(celebrated===false&&ch===TOTAL){confetti();toast(iss?`All checked — ${iss} issue${iss>1?'s':''} to show the dealer`:'All checks passed!');}
+  celebrated=ch===TOTAL;
+}
+/* section tab follows the scroll position */
+let spyT=0;
+function spy(){spyT=0;let a=0;SEC.forEach((_,s)=>{const el=$('sec'+s);if(el.style.display!=='none'&&el.getBoundingClientRect().top<=130)a=s;});
+  SEC.forEach((_,s)=>{const c=$('chip'+s),on=s===a;if(on&&!c.classList.contains('act')){const w=$('chips');w.scrollTo({left:c.offsetLeft-w.clientWidth/2+c.clientWidth/2,behavior:'smooth'});}c.classList.toggle('act',on);});}
+window.addEventListener('scroll',()=>{if(!spyT)spyT=requestAnimationFrame(spy);},{passive:true});
+window.addEventListener('beforeprint',()=>{document.body.style.overflow='';});
+
+/* ================= HELPERS ================= */
+function vib(){if(navigator.vibrate)navigator.vibrate(12);}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
+function confetti(){const cols=['#4f46e5','#7c3aed','#db2777','#d97706','#059669','#0284c7'];
+  for(let k=0;k<90;k++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];c.style.animationDuration=(2+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4600);}}
+function applyTheme(){const t=st.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#131a2a':'#4f46e5';}
+$('pdate').textContent='Date: '+new Date().toLocaleDateString();
+applyTheme();refresh();spy();
+/* deep link: page.html#i14 opens check number 15 */
+{const m=location.hash.match(/^#i(\d+)$/);if(m&&+m[1]<TOTAL)openDetail(+m[1]);}
+</script>
+</body>
+</html>
