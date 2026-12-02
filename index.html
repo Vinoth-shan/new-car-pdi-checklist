@@ -387,7 +387,7 @@ body{letter-spacing:-.005em}
   <div class="shd"><span class="sp"></span><b>Issues to show the dealer</b><button class="ibtn" data-close aria-label="Close" id="iClose"></button></div>
   <div class="sbody">
     <div id="iList"></div>
-    <p id="iNone" style="color:var(--mut);font-size:14px;text-align:center;padding:16px 0;margin:0">No issues marked yet.<br>Open any point, tap <b>Issue</b> and write what is wrong.</p>
+    <p id="iNone" style="color:var(--mut);font-size:14px;text-align:center;padding:16px 0;margin:0">No issues marked yet.<br>Open any point and tap <b>Issue</b> if something is wrong.</p>
     <div class="bgrid"><button class="btn pri" id="bCopy"></button><button class="btn gry" id="bShare"></button></div>
   </div>
 </div>
@@ -673,7 +673,6 @@ Object.keys(st.c).forEach(k=>{if(st.c[k]!=='p'&&st.c[k]!=='x'){if(st.c[k])st.c[k
 Object.keys(st.i||{}).forEach(k=>{if(st.i[k])st.c[k]='x';});st.i={};
 Object.keys(st.n).forEach(k=>{if(/^\d+$/.test(k)){if(st.n[k]){const t='i'+k+'_0';st.n[t]=(st.n[t]?st.n[t]+' | ':'')+st.n[k];}delete st.n[k];}});
 const noteOf=id=>(st.n['i'+id]||'').trim();
-Object.keys(st.c).forEach(k=>{if(st.c[k]==='x'&&!noteOf(k))st.n['i'+k]='Issue (no note written)';});
 const SHORT=['Identity','Paint','Tyres','Engine','Lights','Start','Interior','Drive','Extras','Papers'];
 
 /* ================= STATIC ICONS ================= */
@@ -709,7 +708,7 @@ function renderDetail(){
    <div class="dots" id="dots"></div>${multi?'<div class="swipe">Swipe for more pictures</div>':''}
    <div class="card2"><div class="h6">${ic('hand')}How to check</div><ol class="steps">${it.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>
    <div class="gb"><div class="g"><div class="lb">${ic('check')}GOOD</div>${it.g}</div><div class="b"><div class="lb">${ic('x')}PROBLEM</div>${it.b}</div></div>
-   <div class="card2" id="noteCard"><div class="h6">${ic('pen')}<span id="noteLb">Your notes</span></div><textarea class="note" id="dNote" placeholder="km reading, date codes, photo names…"></textarea></div>`;
+   <div class="card2" id="noteCard"><div class="h6">${ic('pen')}<span id="noteLb">Notes for future reference (optional)</span></div><textarea class="note" id="dNote" placeholder="km reading, date codes, photo names…"></textarea></div>`;
   const n=$('dNote');n.value=st.n['i'+id]||'';n.oninput=()=>{st.n['i'+id]=n.value;save();updNote(id);};
   mkDots();const car=$('car');car.onscroll=()=>{const k=Math.round(car.scrollLeft/(car.firstElementChild.offsetWidth+10));$('dots').querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k));};
   paintBtns();
@@ -717,32 +716,27 @@ function renderDetail(){
   $('dBody').scrollTop=0;
 }
 function paintBtns(){
-  const id=FLAT[cur].id,v=st.c[id],need=pend||v==='x';
-  $('dIss').className='btn dng'+(v==='x'?' on':'');$('dIss').innerHTML=ic('x')+(v==='x'?'Issue marked':pend?'Save issue':'Issue');
+  const id=FLAT[cur].id,v=st.c[id],need=v==='x';
+  $('dIss').className='btn dng'+(v==='x'?' on':'');$('dIss').innerHTML=ic('x')+(v==='x'?'Issue marked':'Issue');
   $('dDone').className='btn pass'+(v==='p'?' on':'');$('dDone').innerHTML=ic('check')+'Passed';
-  $('noteCard').classList.toggle('req',need);
-  $('noteLb').textContent=need?'What is wrong? (needed for an issue)':'Your notes';
   $('dNote').placeholder=need?'Example: scratch on rear bumper, left corner…':'km reading, date codes, photo names…';
 }
 function mkDots(){const car=$('car'),d=$('dots');if(!car||!d)return;const n=car.children.length;car.classList.toggle('multi',n>1);d.innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k?'':'on'}"></i>`).join(''):'';}
 function updNote(id){const t=noteOf(id),pn=$('pn'+id);pn.textContent=t?'Note: '+t:'';pn.classList.toggle('has',!!t);}
-function askNote(){const c=$('noteCard'),n=$('dNote');c.classList.add('req','shake');setTimeout(()=>c.classList.remove('shake'),450);c.scrollIntoView({behavior:'smooth',block:'center'});n.focus({preventScroll:true});toast('Write what is wrong first');}
-function needNote(){const id=FLAT[cur].id;if((pend||st.c[id]==='x')&&!noteOf(id)){askNote();return true;}return false;}
-function go(d){if(needNote())return;pend=false;const k=cur+d;if(k>=0&&k<TOTAL){cur=k;renderDetail();}}
+function go(d){const k=cur+d;if(k>=0&&k<TOTAL){cur=k;renderDetail();}}
 function openDetail(k){cur=k;pend=false;renderDetail();openSheet('dSheet');}
 $('dPrev').onclick=()=>go(-1);
 $('dNext').onclick=()=>go(1);
 $('dIss').onclick=()=>{const id=FLAT[cur].id;
-  if(st.c[id]==='x'){delete st.c[id];pend=false;save();refresh();paintBtns();toast('Issue removed');return;}
-  if(!noteOf(id)){pend=true;paintBtns();askNote();return;}
-  st.c[id]='x';pend=false;save();refresh();paintBtns();vib();toast('Issue saved');if(cur<TOTAL-1)setTimeout(()=>go(1),380);};
+  if(st.c[id]==='x'){delete st.c[id];save();refresh();paintBtns();toast('Issue removed');return;}
+  st.c[id]='x';save();refresh();paintBtns();vib();toast('Issue saved');if(cur<TOTAL-1)setTimeout(()=>go(1),380);};
 $('dDone').onclick=()=>{const id=FLAT[cur].id;pend=false;
   if(st.c[id]==='p'){delete st.c[id];save();refresh();paintBtns();return;}
   st.c[id]='p';save();refresh();paintBtns();vib();if(cur<TOTAL-1)setTimeout(()=>go(1),320);};
 
 /* ================= SHEETS ================= */
 let pushed=false;
-function hideSheets(){if($('dSheet').classList.contains('on')){const id=FLAT[cur].id;if(st.c[id]==='x'&&!noteOf(id)){delete st.c[id];save();refresh();toast('Issue removed — no note was written');}pend=false;}$('scrim').classList.remove('on');document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'));document.body.style.overflow='';setTab('list');}
+function hideSheets(){$('scrim').classList.remove('on');document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'));document.body.style.overflow='';setTab('list');}
 function openSheet(id){document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'));$('scrim').classList.add('on');$(id).classList.add('on');document.body.style.overflow='hidden';if(!pushed){history.pushState({sheet:1},'');pushed=true;}}
 function closeSheets(){if(pushed){pushed=false;history.back();}hideSheets();}
 window.addEventListener('popstate',()=>{pushed=false;hideSheets();});
@@ -764,7 +758,7 @@ $('bCopy').onclick=async()=>{const t=issueText();try{await navigator.clipboard.w
 $('bShare').onclick=()=>{const t=issueText();if(navigator.share)navigator.share({title:'PDI issues',text:t}).catch(()=>{});else $('bCopy').click();};
 
 /* guide */
-const G=[['sun','#d97706','<b>Daylight only</b>, no rain. Keep <b>1.5–2 hours</b>. Don\'t let anyone rush you.'],['phone','#4f46e5','Bring your <b>phone</b> (torch + camera) and a clean white <b>tissue</b>.'],['users','#0284c7','Take <b>one helper</b> to watch the lights while you press the switches.'],['clock','#7c3aed','Ask the dealer <b>not to start the car before you arrive</b>. A cold start tells you more.'],['list','#059669','Tap any point to open its <b>picture guide</b>. Then tap <b>Passed</b> if it is OK, or <b>Issue</b> if something is wrong. Both count as checked.'],['camera','#db2777','Take a <b>photo of every problem</b> and tap <b>Issue</b>. A short note is needed for every issue. All issues go into one list you can share.'],['pen','#475569','<b>Don\'t sign "received in good condition"</b> until every issue is fixed or written down by the dealer.']];
+const G=[['sun','#d97706','<b>Daylight only</b>, no rain. Keep <b>1.5–2 hours</b>. Don\'t let anyone rush you.'],['phone','#4f46e5','Bring your <b>phone</b> (torch + camera) and a clean white <b>tissue</b>.'],['users','#0284c7','Take <b>one helper</b> to watch the lights while you press the switches.'],['clock','#7c3aed','Ask the dealer <b>not to start the car before you arrive</b>. A cold start tells you more.'],['list','#059669','Tap any point to open its <b>picture guide</b>. Then tap <b>Passed</b> if it is OK, or <b>Issue</b> if something is wrong. Both count as checked.'],['camera','#db2777','Take a <b>photo of every problem</b> and tap <b>Issue</b>. You can add a short note to any point (optional) — it is saved for future reference. All issues go into one list you can share.'],['pen','#475569','<b>Don\'t sign "received in good condition"</b> until every issue is fixed or written down by the dealer.']];
 const RF=['Signs of repaint, a dent, or a replaced panel or glass','Odometer much higher than ~100 km without a good reason','VIN or manufacturing month different from your papers','Tyres or battery much older than ~6 months (unless a discount is agreed in writing)','A warning light that stays on, water marks inside, or an oil leak'];
 $('gBody').innerHTML=`<ul class="gl">${G.map(([k,c,t])=>`<li style="--c:${c}"><div class="gi">${ic(k)}</div><div>${t}</div></li>`).join('')}</ul>
 <div class="card2" style="background:var(--badbg)"><div class="h6" style="color:var(--bad)">${ic('alert')}Ask for a different car if</div><ul class="gl" style="margin:0">${RF.map(t=>`<li style="--c:#dc2626"><div class="gi">${ic('x')}</div><div>${t}</div></li>`).join('')}</ul></div>`;
@@ -812,7 +806,7 @@ function refresh(){
       $('ps'+id).textContent=x?'ISSUE':p?'PASSED':'NOT CHECKED';
       updNote(id);
       if(p)d++;
-      if(x){b++;ih+=`<li><b>${it.t}</b> <span>(${sec.t})</span><br>${esc(noteOf(id))}</li>`;}
+      if(x){b++;ih+=`<li><b>${it.t}</b> <span>(${sec.t})</span><br>${esc(noteOf(id))||'<span>No note written</span>'}</li>`;}
       const show=filter==='all'||(filter==='todo'&&!v)||(filter==='done'&&p)||(filter==='issue'&&x);
       el.classList.toggle('hide',!show);if(show)vis++;
     });
